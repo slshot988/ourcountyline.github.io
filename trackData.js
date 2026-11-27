@@ -167,7 +167,7 @@ const trackDatabase = {
         title: "Wet Stone",
         spotify: "https://open.spotify.com/track/6Ll9HyjRfxj5qDHjUpu2of",
         apple: "https://music.apple.com/us/song/wet-stone/6831826137",
-        youtube: "#",
+        youtube: "https://www.youtube.com/watch?v=vNRHrPWfzdg",
         linerImage: "images/WetStone.jpeg",
         linerText: "Honoring both our present and our heritage in true Highlands to Heartland Fashion.  Inspired by the real world Wet Stone Creek in Ohio, this tells the story of the rock that once stood on top of the mountain, but time has ground to dust.  The realities of life, but the journey that makes it all worth while."
     },
