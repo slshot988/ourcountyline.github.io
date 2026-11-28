@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Strictly prevent search engine indexing, link following, caching, and AI snippet scraping -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+
+  <title>Our County Line | Flow Prompt Studio</title>
+  <style>
+    :root {
+      --bg-dark: #121110;
+      --bg-panel: #1b1917;
+      --bg-input: #25221f;
+      --border: #38332e;
+      --text-main: #f5f2eb;
+      --text-muted: #a39b90;
+      --accent-gold: #d4af37;
+      --accent-gold-hover: #e5c352;
+      --accent-rust: #b83a2d;
+      --success: #3c8d56;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 24px;
+    }
+
+    header {
+      max-width: 1400px;
+      margin: 0 auto 24px auto;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    header h1 span {
+      color: var(--accent-gold);
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .workspace {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-group {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .section-group:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .group-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .form-row {
+      margin-bottom: 14px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text-main);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: var(--bg-input);
+      padding: 10px 12px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent-gold);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .checkbox-text strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .checkbox-text span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    #customFontContainer {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      background: rgba(212, 175, 55, 0.07);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 0 5px 5px 0;
+    }
+
+    #typographyControls.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Preview Pane (Sticky on Desktop) */
+    .preview-pane {
+      position: sticky;
+      top: 24px;
+    }
+
+    .preview-box {
+      background-color: #0e0d0c;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      font-family: "Consolas", "Monaco", "Courier New", monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #eae5dc;
+      white-space: pre-wrap;
+      min-height: 360px;
+      max-height: 62vh;
+      overflow-y: auto;
+      margin-bottom: 16px;
+    }
+
+    .preview-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-bar {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 18px;
+      transition: all 0.2s;
+    }
+
+    .btn-copy {
+      flex: 1;
+      background-color: var(--accent-gold);
+      color: #121110;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--accent-gold-hover);
+    }
+
+    .btn-copy.copied {
+      background-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-reset {
+      background-color: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-reset:hover {
+      color: var(--text-main);
+      border-color: var(--text-muted);
+    }
+
+    .camera-spec-badge {
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 4px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-left: 2px solid var(--accent-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Our County Line <span>// Flow Prompt Studio</span></h1>
+      <p>Internal Visual & Editorial Quote Prompt Builder (Noindex Protected)</p>
+    </div>
+    <div>
+      <button type="button" class="btn-reset" onclick="resetForm()">Clear / Reset Fields</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- LEFT COLUMN: CONTROLS -->
+    <div class="panel">
+      <div class="panel-title">1. Scene, Optics & Brand Settings</div>
+
+      <!-- Scene & Character Lock -->
+      <div class="section-group">
+        <div class="group-label">Subject & Scene Description</div>
+        <div class="form-row">
+          <label for="sceneInput">Base Scene Description</label>
+          <textarea id="sceneInput" placeholder="Describe the subjects, wardrobe, instruments, and background location...">The three members of Our County Line (Caleb Thorne, Sadie Vale, and Eliza Morris) standing together on the rocky, windswept grass shoreline of Loch Awe in the Scottish Highlands. Caleb wears a weathered dark field jacket over a charcoal henley; Sadie wears a dark wool coat and knit scarf over vintage denim; Eliza holds her wooden Celtic fiddle and bow at her side, with a worn acoustic guitar resting against a dark hardshell case on the mossy rocks at their feet. Across the dark reflective waters of Loch Awe, the ancient stone ruins of Kilchurn Castle rise dramatically against mist-shrouded Highland mountains.</textarea>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="charLock" checked>
+          <div class="checkbox-text">
+            <strong>Character Reference Sheet Lock</strong>
+            <span>Instructs Flow to strictly preserve faces, hair, and likeness from uploaded reference images.</span>
+          </div>
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="antiPlastic" checked>
+          <div class="checkbox-text">
+            <strong>Anti-Gloss & Realism Guardrail</strong>
+            <span>Prevents artificial AI skin smoothing, plastic sheen, and generic pop filters.</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- Camera & Framing -->
+      <div class="section-group">
+        <div class="group-label">Camera, Lens & Framing</div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="framingSelect">Framing & Camera Angle</label>
+            <select id="framingSelect">
+              <option value="Cinematic wide-to-medium environmental portrait photography">Wide-to-Medium Environmental Portrait (Shows Landmark)</option>
+              <option value="Tight editorial medium portrait shot from the waist up">Tight Editorial Medium Shot (Waist-Up Focus)</option>
+              <option value="Dramatic low-angle hero portrait looking slightly upward">Low-Angle Hero Shot (Monumental Presence)</option>
+              <option value="Candid off-center documentary portrait with generous negative space">Candid Off-Center Documentary Framing</option>
+              <option value="Intimate close-up character study with shallow depth">Close-Up Character Study</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="cameraSelect">Camera & Film Stock</label>
+            <select id="cameraSelect">
+              <option value="portra800">35mm Kodak Portra 800 (Warm Grit & Grain)</option>
+              <option value="hasselblad">Medium Format Hasselblad 80mm f/2.8 (Editorial Sharpness)</option>
+              <option value="cinestill800t">Cinestill 800T Tungsten (Night / Halation Glow)</option>
+              <option value="leicaMono">Leica M11 Monochrom (High-Contrast B&W)</option>
+              <option value="anamorphic">35mm Anamorphic Cinema Lens (Widescreen Drama)</option>
+            </select>
+          </div>
+        </div>
+        <div id="cameraNote" class="camera-spec-badge"></div>
+      </div>
+
+      <!-- Lighting & Atmosphere -->
+      <div class="section-group">
+        <div class="group-label">Lighting & Contrast</div>
+        <div class="form-row">
+          <label for="lightingSelect">Lighting Style</label>
+          <select id="lightingSelect">
+            <option value="Dramatic high-contrast chiaroscuro lighting, warm golden-amber sunbreak illuminating the subjects against heavy, dark brooding storm clouds">Chiaroscuro Storm-Break (High Contrast Warm/Cold)</option>
+            <option value="Low-angle golden hour backlighting, warm amber rim light catching hair and shoulders, deep atmospheric shadows">Golden Hour Rim Backlight (Warm Halo)</option>
+            <option value="Moody overcast Heartland daylight, soft directional shadows, rich desaturated earth tones, raw unvarnished realism">Overcast Heartland Daylight (Raw & Honest)</option>
+            <option value="Single-source warm overhead tungsten light cutting through deep surrounding darkness, high-contrast shadows falling off into pure black">Single-Source Tungsten Noir (Dark Studio/Barn)</option>
+            <option value="Twilight blue-hour ambient light, deep slate-blue sky paired with warm residual horizon glow, high emotional contrast">Blue Hour Dusk (Reflective & Moody)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Typography Section -->
+      <div class="section-group">
+        <div class="group-label">Editorial Quote & Typography Overlay</div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="enableTypography" checked>
+          <div class="checkbox-text">
+            <strong>Include Text / Quote Overlay in Prompt</strong>
+            <span>Uncheck if you want Flow to generate a clean image without text so you can add lettering in Filmora/Canva.</span>
+          </div>
+        </label>
+
+        <div id="typographyControls">
+          <div class="form-row">
+            <label for="quotePart1">Quote Line 1 (Lead-In — Uses Typography Color 1)</label>
+            <input type="text" id="quotePart1" value="PEOPLE DON’T VISIT RUINS TO SEE WHAT’S LEFT…">
+          </div>
+
+          <div class="form-row">
+            <label for="quotePart2">Quote Line 2 (Punchline — Uses Typography Color 2)</label>
+            <input type="text" id="quotePart2" value="THEY GO TO PROVE SOMETHING REAL ONCE STOOD THERE.">
+          </div>
+
+          <div class="form-row">
+            <label for="attributionInput">Attribution / Subtext Line (Optional)</label>
+            <input type="text" id="attributionInput" value="- OUR COUNTY LINE, ON ‘HOW DO WE COME BACK FROM THIS’">
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="color1Select">Typography Color 1 (Lead-In)</label>
+              <select id="color1Select">
+                <option value="crisp off-white (#F5F2EB)">Crisp Off-White (#F5F2EB)</option>
+                <option value="pure stark white (#FFFFFF)">Pure Stark White (#FFFFFF)</option>
+                <option value="weathered bone cream (#E6DEC8)">Weathered Bone / Cream (#E6DEC8)</option>
+                <option value="deep charcoal black (#141414)">Deep Charcoal Black (#141414)</option>
+                <option value="antique distressed gold (#D4AF37)">Antique Distressed Gold (#D4AF37)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="color2Select">Typography Color 2 (Punchline)</label>
+              <select id="color2Select">
+                <option value="warm antique distressed gold (#D4AF37)">Antique Distressed Gold (#D4AF37)</option>
+                <option value="warm whiskey amber (#E08E45)">Warm Whiskey Amber (#E08E45)</option>
+                <option value="weathered barn rust red (#B83A2D)">Weathered Barn Rust Red (#B83A2D)</option>
+                <option value="crisp off-white (#F5F2EB)">Crisp Off-White (#F5F2EB)</option>
+                <option value="highland mist ice-blue (#A8C0CC)">Highland Mist Ice-Blue (#A8C0CC)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="placementSelect">Typography Placement</label>
+              <select id="placementSelect">
+                <option value="bottom third, centered">Bottom Third — Centered (Classic Pull-Quote)</option>
+                <option value="bottom left corner, left-aligned">Bottom Left — Left-Aligned (Editorial)</option>
+                <option value="upper third sky area, centered">Upper Third / Sky Space — Centered</option>
+                <option value="middle-right negative space, left-aligned">Middle-Right Split — Left-Aligned</option>
+                <option value="dead center of the frame, centered">Center Frame — Bold Statement</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="fontSelect">Font Style (Anti-Serif Locked)</label>
+              <select id="fontSelect">
+                <option value="bold condensed sans-serif headline typography (similar to Bebas Neue or Oswald), clean geometric letterforms, strictly no serif fonts">Bold Condensed Sans-Serif (Bebas / Oswald Style)</option>
+                <option value="heavy distressed slab-sans stamp typography with subtle weathered ink texture, strictly no serif fonts">Distressed Outlaw Slab-Sans Stamp</option>
+                <option value="clean heavy neo-grotesk sans-serif typography (similar to Helvetica Now Bold or Montserrat), tight tracking, strictly no serif fonts">Clean Heavy Grotesk (Modern Indie / Apple Music)</option>
+                <option value="bold uppercase industrial stencil sans-serif lettering, rugged utility aesthetic, strictly no serif fonts">Bold Industrial Stencil Sans-Serif</option>
+                <option value="authentic hand-lettered dry-brush script paired with clean sans-serif subtext, raw songwriter aesthetic, strictly no serif fonts">Hand-Lettered Dry-Brush Script</option>
+                <option value="other">Other (Enter Custom Font by Hand...)</option>
+              </select>
+
+              <div id="customFontContainer">
+                <label for="customFontInput">Custom Font Name / Description</label>
+                <input type="text" id="customFontInput" placeholder="e.g., Impact heavy sans-serif, Anton bold, clean geometric sans...">
+                <span class="hint">Automatically appends "strictly no serif fonts" so Flow doesn't revert to Times/Garamond.</span>
+              </div>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="shadowProtection" checked>
+            <div class="checkbox-text">
+              <strong>Auto-Darken Text Zone (Readability Vignette)</strong>
+              <span>Forces Flow to cast deep shadow falloff behind your chosen placement zone so letters pop cleanly.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: LIVE PREVIEW PANE -->
+    <div class="panel preview-pane">
+      <div class="panel-title">
+        <span>2. Live Google Flow Prompt Preview</span>
+        <span id="liveBadge" style="font-size: 0.72rem; color: var(--success);">● LIVE SYNC</span>
+      </div>
+
+      <div class="preview-meta">
+        <span>Ready to paste into Google Flow</span>
+        <span id="charCount">0 characters</span>
+      </div>
+
+      <div id="promptPreview" class="preview-box"></div>
+
+      <div class="btn-bar">
+        <button type="button" id="copyBtn" class="btn-copy" onclick="copyPrompt()">Copy Prompt to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cameraData = {
+      portra800: {
+        prompt: "Shot on 35mm Kodak Portra 800 film, visible organic film grain, rich warm amber highlights, natural analog lens character",
+        note: "35mm Kodak Portra 800: High-speed color film that preserves shadow detail while giving skin tones warm amber grit and authentic analog grain."
+      },
+      hasselblad: {
+        prompt: "Shot on medium format Hasselblad camera with an 80mm f/2.8 lens, razor-sharp subject focus, shallow depth of field, creamy cinematic background falloff",
+        note: "Medium Format Hasselblad: Large sensor/film plane produces unmistakable 3D subject separation and velvety background blur like a major-label album cover."
+      },
+      cinestill800t: {
+        prompt: "Shot on Cinestill 800T tungsten motion-picture film, subtle red-orange halation around light sources, deep moody teal shadows, gritty nocturnal atmosphere",
+        note: "Cinestill 800T: Cinema stock without remjet backing; turns practical lights and streetlights into warm red-orange halos against cool teal shadows."
+      },
+      leicaMono: {
+        prompt: "Shot on Leica M11 Monochrom, high-contrast black and white photography, rich silver-gelatin tonal range, crisp micro-contrast on weathered textures",
+        note: "Leica M11 Monochrom: Dedicated monochrome sensor delivers unmatched tonal depth, sharp timber/fabric texture, and pure light-to-shadow drama."
+      },
+      anamorphic: {
+        prompt: "Shot on 35mm cinema camera with anamorphic prime lens, cinematic depth, oval bokeh, sweeping environmental scale",
+        note: "35mm Anamorphic: Wide field of view with cinematic perspective compression that makes landscapes and castles feel massive behind the subjects."
+      }
+    };
+
+    const elements = {
+      sceneInput: document.getElementById("sceneInput"),
+      charLock: document.getElementById("charLock"),
+      antiPlastic: document.getElementById("antiPlastic"),
+      framingSelect: document.getElementById("framingSelect"),
+      cameraSelect: document.getElementById("cameraSelect"),
+      cameraNote: document.getElementById("cameraNote"),
+      lightingSelect: document.getElementById("lightingSelect"),
+      enableTypography: document.getElementById("enableTypography"),
+      typographyControls: document.getElementById("typographyControls"),
+      quotePart1: document.getElementById("quotePart1"),
+      quotePart2: document.getElementById("quotePart2"),
+      attributionInput: document.getElementById("attributionInput"),
+      color1Select: document.getElementById("color1Select"),
+      color2Select: document.getElementById("color2Select"),
+      placementSelect: document.getElementById("placementSelect"),
+      fontSelect: document.getElementById("fontSelect"),
+      customFontContainer: document.getElementById("customFontContainer"),
+      customFontInput: document.getElementById("customFontInput"),
+      shadowProtection: document.getElementById("shadowProtection"),
+      promptPreview: document.getElementById("promptPreview"),
+      charCount: document.getElementById("charCount"),
+      copyBtn: document.getElementById("copyBtn")
+    };
+
+    function updatePrompt() {
+      const camKey = elements.cameraSelect.value;
+      const camObj = cameraData[camKey];
+      elements.cameraNote.textContent = camObj.note;
+
+      if (elements.fontSelect.value === "other") {
+        elements.customFontContainer.style.display = "block";
+      } else {
+        elements.customFontContainer.style.display = "none";
+      }
+
+      if (elements.enableTypography.checked) {
+        elements.typographyControls.classList.remove("disabled");
+      } else {
+        elements.typographyControls.classList.add("disabled");
+      }
+
+      const lines = [];
+
+      // 1. Camera & Framing
+      lines.push(`${elements.framingSelect.value}. ${camObj.prompt}.`);
+
+      // 2. Subject & Scene
+      const rawScene = elements.sceneInput.value.trim();
+      let sceneBlock = rawScene ? `Subject & Scene: ${rawScene}` : "Subject & Scene: [Enter scene description on the left]";
+      if (!sceneBlock.endsWith(".")) sceneBlock += ".";
+      if (elements.charLock.checked) {
+        sceneBlock += " Strictly maintain the exact facial features, hair, and likeness of the characters shown in the attached reference sheets.";
+      }
+      lines.push(sceneBlock);
+
+      // 3. Lighting & Readability Protection
+      let lightingBlock = `Lighting & Contrast: ${elements.lightingSelect.value}.`;
+      if (elements.enableTypography.checked && elements.shadowProtection.checked) {
+        const placementZone = elements.placementSelect.value.split(",")[0];
+        lightingBlock += ` The ${placementZone} of the frame falls into deep, high-contrast dark shadow vignette so the overlay typography stands out with crisp, effortless legibility.`;
+      }
+      lines.push(lightingBlock);
+
+      // 4. Typography Block (if enabled)
+      if (elements.enableTypography.checked) {
+        let fontInstruction = elements.fontSelect.value;
+        if (fontInstruction === "other") {
+          const customVal = elements.customFontInput.value.trim() || "clean bold sans-serif";
+          fontInstruction = `${customVal} typography style, strictly no serif fonts`;
+        }
+
+        const q1 = elements.quotePart1.value.trim();
+        const q2 = elements.quotePart2.value.trim();
+        const attr = elements.attributionInput.value.trim();
+        const c1 = elements.color1Select.value;
+        const c2 = elements.color2Select.value;
+        const placement = elements.placementSelect.value;
+
+        let typoBlock = `Typography Overlay: Positioned in the ${placement}, rendered in ${fontInstruction}.`;
+
+        if (q1 && q2) {
+          typoBlock += `\nThe top line reads "${q1}" in ${c1}, followed immediately underneath by "${q2}" in ${c2}.`;
+        } else if (q1) {
+          typoBlock += `\nThe text reads "${q1}" in ${c1}.`;
+        } else if (q2) {
+          typoBlock += `\nThe text reads "${q2}" in ${c2}.`;
+        }
+
+        if (attr) {
+          typoBlock += `\nDirectly beneath in smaller clean uppercase sans-serif lettering: "${attr}".`;
+        }
+
+        lines.push(typoBlock);
+      }
+
+      // 5. Realism Guardrail
+      if (elements.antiPlastic.checked) {
+        lines.push("Style Guardrails: Authentic, unpolished Heartland realism, natural skin texture, rich tonal contrast, no plastic AI sheen, no glossy pop filters, zero misspelled words.");
+      }
+
+      const finalPrompt = lines.join("\n\n");
+      elements.promptPreview.textContent = finalPrompt;
+      elements.charCount.textContent = `${finalPrompt.length} characters`;
+    }
+
+    function copyPrompt() {
+      const text = elements.promptPreview.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        elements.copyBtn.textContent = "✓ Copied to Clipboard!";
+        elements.copyBtn.classList.add("copied");
+        setTimeout(() => {
+          elements.copyBtn.textContent = "Copy Prompt to Clipboard";
+          elements.copyBtn.classList.remove("copied");
+        }, 2000);
+      });
+    }
+
+    function resetForm() {
+      elements.sceneInput.value = "";
+      elements.quotePart1.value = "";
+      elements.quotePart2.value = "";
+      elements.attributionInput.value = "";
+      elements.customFontInput.value = "";
+      elements.fontSelect.selectedIndex = 0;
+      updatePrompt();
+      elements.sceneInput.focus();
+    }
+
+    document.querySelectorAll("input, textarea, select").forEach(el => {
+      el.addEventListener("input", updatePrompt);
+      el.addEventListener("change", updatePrompt);
+    });
+
+    updatePrompt();
+  </script>
+</body>
+</html>

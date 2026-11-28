@@ -3,5 +3,6 @@ Allow: /
 
 User-agent: *
 Disallow: /xedni.html
+Disallow: /gen/
 
 Sitemap: https://ourcountyline.com/sitemap.xml
