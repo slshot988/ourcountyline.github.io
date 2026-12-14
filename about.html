@@ -89,9 +89,9 @@
         fbq('track', 'PageView');
     </script>
     
-    <!-- GLOBAL CSS -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- GLOBAL V2 CSS & FONTS -->
+    <link rel="stylesheet" href="style-v2.css?v=5">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- FAVICON -->
     <link rel="icon" href="images/ocl_logo_transparent.png" type="image/png">
@@ -108,132 +108,156 @@
     <meta name="twitter:title" content="About Us | Our County Line">
     <meta name="twitter:description" content="The story behind Our County Line, an independent Highlands to Heartland Country music project.">
     <meta name="twitter:image" content="https://www.ourcountyline.com/images/OCLwithShaun2.jpeg">
-
-    <!-- ABOUT PAGE SPECIFIC STYLES -->
-    <style>
-        .about-container { max-width: 900px; margin: 20px auto 60px auto; padding: 0 20px; text-align: left; }
-        .about-section { margin-bottom: 50px; }
-        .about-title { color: #d4c3a1; text-align: center; font-size: 2.2rem; margin-bottom: 25px; letter-spacing: 2px; text-transform: uppercase; font-family: 'Georgia', serif; }
-        .about-subtitle { color: #d4c3a1; font-size: 1.6rem; margin-top: 40px; margin-bottom: 20px; border-bottom: 1px solid rgba(212, 195, 161, 0.2); padding-bottom: 10px; font-family: 'Georgia', serif; text-align: center; }
-        .persona-name { color: #ffcc99; font-size: 1.4rem; margin-bottom: 15px; font-family: 'Georgia', serif; letter-spacing: 1px; text-align: center; }
-        .image-gallery { display: flex; gap: 20px; justify-content: center; margin-bottom: 25px; flex-wrap: wrap; }
-        .image-gallery img { width: 100%; max-width: 400px; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); object-fit: cover; border: 1px solid rgba(212, 195, 161, 0.2); }
-        .text-block { margin-bottom: 30px; font-size: 1.05rem; line-height: 1.8; color: #e0e0e0; text-align: justify; }
-        .back-link { display: inline-block; color: #d4c3a1; text-decoration: none; font-size: 1rem; margin-bottom: 20px; transition: color 0.3s; }
-        .back-link:hover { color: #fff; text-shadow: 0px 0px 10px rgba(255, 69, 0, 0.5); }
-        @media screen and (max-width: 768px) {
-            .image-gallery img { max-width: 100%; }
-            .about-container { text-align: left; }
-            .text-block { text-align: left; }
-        }
-    </style>
 </head>
 <body>
 
-    <!-- HERO HEADER (Consistent with index.html) -->
-    <section class="hero">
-        <a href="/" title="Our County Line Home">
-            <img src="images/OCL2k.png" alt="Our County Line Logo" class="main-logo">
-        </a>
-        <h1>OUR COUNTY LINE</h1>
-        
-        <div class="social-icons">
-            <a href="about.html" title="About Us" aria-label="About Our County Line" onclick="fbq('track', 'ViewContent', {content_name: 'Header-About'});">
-                <i class="fas fa-info-circle"></i>
+    <!-- ===================================================================
+         1. TOP NAVIGATION BAR (Matches v2 Header)
+         =================================================================== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="primaryNav" aria-label="Primary Navigation">
+                <a href="about.html">About Us</a>
+                <a href="https://shop.ourcountyline.com/" target="_blank" rel="noopener" class="nav-shop">Shop</a>
+                <a href="https://forms.gle/j29K3UFFiDST3AZn9" target="_blank" rel="noopener">Join the Line</a>
+                <a href="mailto:contact@ourcountyline.com">Contact Us</a>
+                <a href="https://www.countyheritagerecords.com" target="_blank" rel="noopener">County Heritage Records</a>
+                <a href="https://www.countyheritagerecords.com/our-county-line/epk" target="_blank" rel="noopener">Our EPK</a>
+            </nav>
+
+            <a href="/" class="brand-right" title="Our County Line Home">
+                <span class="brand-title">Our County Line</span>
+                <img src="images/OCL2k.png" alt="Our County Line Logo" class="brand-logo">
             </a>
-            <a href="https://www.youtube.com/@OurCountyLine" target="_blank" rel="me noopener" title="YouTube" aria-label="Our County Line on YouTube" onclick="fbq('track', 'Contact', {content_name: 'Header-YouTube'});">
-                <i class="fab fa-youtube"></i>
-            </a>
-            <a href="https://www.instagram.com/ourcountyline/" target="_blank" rel="me noopener" title="Instagram" aria-label="Our County Line on Instagram" onclick="fbq('track', 'Contact', {content_name: 'Header-Instagram'});">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <a href="https://www.facebook.com/OurCountyLine" target="_blank" rel="me noopener" title="Facebook" aria-label="Our County Line on Facebook" onclick="fbq('track', 'Contact', {content_name: 'Header-Facebook'});">
-                <i class="fab fa-facebook"></i>
-            </a>
-            <a href="https://www.tiktok.com/@ourcountyline" target="_blank" rel="me noopener" title="TikTok" aria-label="Our County Line on TikTok" onclick="fbq('track', 'Contact', {content_name: 'Header-TikTok'});">
-                <i class="fab fa-tiktok"></i>
-            </a>
-            <a href="https://music.apple.com/us/artist/our-county-line/1878001942" target="_blank" rel="me noopener" title="Apple Music" aria-label="Our County Line on Apple Music" onclick="fbq('track', 'ViewContent', {content_name: 'Header-Apple-ArtistPage'});">
-                <i class="fab fa-apple"></i>
-            </a>
-            <a href="https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb?si=mRmfm776SIW904A2ABf7hg" target="_blank" rel="me noopener" title="Spotify" aria-label="Our County Line on Spotify" onclick="fbq('track', 'ViewContent', {content_name: 'Header-Spotify-ArtistPage'});">
-                <i class="fab fa-spotify"></i>
-            </a>
-            <a href="https://shop.ourcountyline.com/" class="shop-icon" target="_blank" title="Shop" onclick="fbq('track', 'ViewContent', {content_name: 'Header-Shop'});">
-            <i class="fas fa-shopping-cart"></i>
-            </a>
-            <a href="mailto:contact@ourcountyline.com" title="Email Us" onclick="fbq('track', 'Contact', {content_name: 'Header-EmailDirect'});">
-                <i class="fas fa-envelope"></i>
-            </a>
-            <a href="https://forms.gle/j29K3UFFiDST3AZn9" target="_blank" title="Join the Line" onclick="fbq('track', 'Lead', {content_name: 'Header-JoinTheLine'});">
-                <i class="fas fa-user-plus"></i>
-            </a>
+        </div>
+    </header>
+
+    <!-- ===================================================================
+         2. SEGMENT 1 (DARK COFFEE): ABOUT INTRO
+         =================================================================== -->
+    <section class="about-band about-band--dark">
+        <div class="about-inner">
+            <h1 class="about-page-title">About Our County Line</h1>
+            <img src="images/OCLwithShaun2.jpeg" alt="Our County Line Band" class="about-hero-photo">
+            <p class="about-prose">Our County Line represents a bold new chapter in modern music, blending the gritty, storytelling traditions of Rock, the Celtic Highlands of Scotland, and American Heartland Country. Anchored by a profoundly human heartbeat and a signature "Country Heritage" aesthetic, the project brings real stories, raw lyrics, and melodies to life through next-generation generative AI audio and visual tools. Directed by a seasoned composer, the music acts as a world-class studio band that explores the complex realities of life, love, and the friction of the world around us. Embodying an "us against the world" approach, Our County Line provides a deeply emotional soundtrack for anyone navigating the struggles and triumphs of what it means to be human.</p>
         </div>
     </section>
 
-    <!-- ABOUT PAGE CONTENT -->
-    <div class="about-container">
-        
-        <!-- ABOUT SECTION -->
-        <div class="about-section">
-            <h1 class="about-title">About</h1>
-            
-            <div style="text-align: center; margin-bottom: 30px;">
-                <img src="images/OCLwithShaun2.jpeg" alt="Our County Line Band" style="width: 100%; max-width: 650px; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border: 1px solid rgba(212, 195, 161, 0.2);">
-            </div>
-            <p class="text-block">Our County Line represents a bold new chapter in modern music, blending the gritty, storytelling traditions of Rock, the Celtic Highlands of Scotland, and American Heartland Country. Anchored by a profoundly human heartbeat and a signature "Country Heritage" aesthetic, the project brings real stories, raw lyrics, and melodies to life through next-generation generative AI audio and visual tools. Directed by a seasoned composer, the music acts as a world-class studio band that explores the complex realities of life, love, and the friction of the world around us. Embodying an "us against the world" approach, Our County Line provides a deeply emotional soundtrack for anyone navigating the struggles and triumphs of what it means to be human.</p>
-        </div>
-
-        <!-- THE VOICES OF THE LINE -->
-        <div class="about-section">
-            <h2 class="about-subtitle">The Voices of the Line</h2>
-            <p class="text-block" style="text-align: center; font-style: italic;">To give a face and a voice to the complex stories woven throughout the music, Our County Line is fronted by three distinct performing personas.</p>
+    <!-- ===================================================================
+         3. SEGMENT 2 (LIGHT TEXTURED BEIGE): THE VOICES OF THE LINE
+         =================================================================== -->
+    <section class="about-band about-band--light">
+        <div class="about-inner">
+            <h2 class="about-section-heading">The Voices of the Line</h2>
+            <p class="about-lead">To give a face and a voice to the complex stories woven throughout the music, Our County Line is fronted by three distinct performing personas.</p>
 
             <!-- CALEB -->
-            <h3 class="persona-name">Caleb Thorne</h3>
-            <div class="image-gallery">
-                <img src="images/Caleb01.jpeg" alt="Caleb Thorne">
-                <img src="images/Caleb02.jpeg" alt="Caleb Thorne Alternate">
-            </div>
-            <p class="text-block">Armed with his signature Telecaster, Caleb Thorne is the gritty, weathered male anchor of Our County Line. His music and storytelling are driven by the weight of past mistakes, hard-fought lessons, and the relentless grind of life. Echoing the stubborn resilience and blood-deep loyalty of his family heritage, Caleb channels a fierce, protective strength into the working-class struggles of the Ohio valley. For Caleb, music is a reckoning; he leans into his instrument's driving rock sensibilities and Highlands to Heartland Country edge to carve sense out of the struggle, delivering heavy-hitting anthems and dirt-road narratives.</p>
+            <article class="persona-card">
+                <h3 class="persona-heading">Caleb Thorne</h3>
+                <div class="persona-gallery">
+                    <img src="images/Caleb01.jpeg" alt="Caleb Thorne">
+                    <img src="images/Caleb02.jpeg" alt="Caleb Thorne Alternate">
+                </div>
+                <p class="about-prose">Armed with his signature Telecaster, Caleb Thorne is the gritty, weathered male anchor of Our County Line. His music and storytelling are driven by the weight of past mistakes, hard-fought lessons, and the relentless grind of life. Echoing the stubborn resilience and blood-deep loyalty of his family heritage, Caleb channels a fierce, protective strength into the working-class struggles of the Ohio valley. For Caleb, music is a reckoning; he leans into his instrument's driving rock sensibilities and Highlands to Heartland Country edge to carve sense out of the struggle, delivering heavy-hitting anthems and dirt-road narratives.</p>
+            </article>
 
             <!-- SADIE -->
-            <h3 class="persona-name">Sadie Vale</h3>
-            <div class="image-gallery">
-                <img src="images/Sadie01.jpeg" alt="Sadie Vale">
-                <img src="images/Sadie02.jpeg" alt="Sadie Vale Alternate">
-            </div>
-            <p class="text-block">Sadie Vale serves as the ethereal ground of Our County Line. Never far from her acoustic Gibson guitar, she anchors the haunting mysticism and lyricism of the Scottish Gaelic folk tradition right into the barbed wire edges of American rock. Driven by a profound need to find clarity and beauty in life's broken pieces, her voice brings a raw, unmistakable vulnerability to the catalog. Yet, she is far more than just a ballad singer. Sadie provides the project's deep sensitivity while standing firm in the chaos, proving to be a little bit of grace in a white-hot mess. Capturing both raw emotion and fierce survival, she is the true embodiment of Barbed Wire and a Sunday Dress.</p>
+            <article class="persona-card">
+                <h3 class="persona-heading">Sadie Vale</h3>
+                <div class="persona-gallery">
+                    <img src="images/Sadie01.jpeg" alt="Sadie Vale">
+                    <img src="images/Sadie02.jpeg" alt="Sadie Vale Alternate">
+                </div>
+                <p class="about-prose">Sadie Vale serves as the ethereal ground of Our County Line. Never far from her acoustic Gibson guitar, she anchors the haunting mysticism and lyricism of the Scottish Gaelic folk tradition right into the barbed wire edges of American rock. Driven by a profound need to find clarity and beauty in life's broken pieces, her voice brings a raw, unmistakable vulnerability to the catalog. Yet, she is far more than just a ballad singer. Sadie provides the project's deep sensitivity while standing firm in the chaos, proving to be a little bit of grace in a white-hot mess. Capturing both raw emotion and fierce survival, she is the true embodiment of Barbed Wire and a Sunday Dress.</p>
+            </article>
 
             <!-- ELIZA -->
-            <h3 class="persona-name">Eliza Morris</h3>
-            <div class="image-gallery">
-                <img src="images/Eliza01.jpeg" alt="Eliza Morris">
-                <img src="images/Eliza02.jpeg" alt="Eliza Morris Alternate">
-            </div>
-            <p class="text-block">Eliza Morris is a dynamic, fiercely independent powerhouse who brings the project's Celtic flare to life. As Sadie’s best friend, she is driven by a refusal to be caged by circumstance, finding her absolute freedom in the music. For Eliza, her fiddle is far more than an instrument, it is her lifeline and the most direct connection to her cultural roots. Channeling the wild, untamed energy of traditional Gaelic reels into the modern American heartland, she strikes the match for the project's most fiery, celebratory anthems. Through every high and low, the fiddle remains her most authentic voice and her true source of meaning and peace.</p>
+            <article class="persona-card">
+                <h3 class="persona-heading">Eliza Morris</h3>
+                <div class="persona-gallery">
+                    <img src="images/Eliza01.jpeg" alt="Eliza Morris">
+                    <img src="images/Eliza02.jpeg" alt="Eliza Morris Alternate">
+                </div>
+                <p class="about-prose">Eliza Morris is a dynamic, fiercely independent powerhouse who brings the project's Celtic flare to life. As Sadie’s best friend, she is driven by a refusal to be caged by circumstance, finding her absolute freedom in the music. For Eliza, her fiddle is far more than an instrument, it is her lifeline and the most direct connection to her cultural roots. Channeling the wild, untamed energy of traditional Gaelic reels into the modern American heartland, she strikes the match for the project's most fiery, celebratory anthems. Through every high and low, the fiddle remains her most authentic voice and her true source of meaning and peace.</p>
+            </article>
         </div>
+    </section>
 
-        <!-- THE ARCHITECT -->
-        <div class="about-section">
-            <h2 class="about-subtitle">The Architect Behind the Audio</h2>
-            <p class="text-block" style="text-align: center; font-style: italic;">While Caleb, Sadie, and Eliza give a face and a voice to the stories, the foundation of Our County Line is built entirely in the real world. Every lyric, melody, and production choice is driven by a singular human heartbeat and a hands-on approach to modern music creation.</p>
+    <!-- ===================================================================
+         4. SEGMENT 3 (DARK COFFEE): THE ARCHITECT BEHIND THE AUDIO
+         =================================================================== -->
+    <section class="about-band about-band--dark">
+        <div class="about-inner">
+            <h2 class="about-section-heading">The Architect Behind the Audio</h2>
+            <p class="about-lead">While Caleb, Sadie, and Eliza give a face and a voice to the stories, the foundation of Our County Line is built entirely in the real world. Every lyric, melody, and production choice is driven by a singular human heartbeat and a hands-on approach to modern music creation.</p>
 
             <!-- SHAUN -->
-            <h3 class="persona-name">Shaun Shotwell</h3>
-            <div class="image-gallery">
-                <img src="images/Shaun01.jpeg" alt="Shaun Shotwell">
-                <img src="images/Shaun02.jpeg" alt="Shaun Shotwell Studio">
-            </div>
-            <p class="text-block">As the Executive Producer for Our County Line and Director of County Heritage Records, Shaun Shotwell is the creative architect behind the project's signature Highlands to Heartland Country sound. Drawing from his deep musical roots as a former band director and his native Ohio background, Shaun writes the raw, narrative-driven lyrics and composes the foundational melodies for the catalog. Operating as a meticulous audio engineer, he utilizes a modern, hybrid production workflow, blending traditional acoustic instrumentation with advanced digital audio platforms to edit, mix, and master every release.</p>
+            <article class="persona-card">
+                <h3 class="persona-heading">Shaun Shotwell</h3>
+                <div class="persona-gallery">
+                    <img src="images/Shaun01.jpeg" alt="Shaun Shotwell">
+                    <img src="images/Shaun02.jpeg" alt="Shaun Shotwell Studio">
+                </div>
+                <p class="about-prose">As the Executive Producer for Our County Line and Director of County Heritage Records, Shaun Shotwell is the creative architect behind the project's signature Highlands to Heartland Country sound. Drawing from his deep musical roots as a former band director and his native Ohio background, Shaun writes the raw, narrative-driven lyrics and composes the foundational melodies for the catalog. Operating as a meticulous audio engineer, he utilizes a modern, hybrid production workflow, blending traditional acoustic instrumentation with advanced digital audio platforms to edit, mix, and master every release.</p>
+            </article>
         </div>
-        
-    </div>
-    
-    <footer>
-        <p class="copyright-text">Our County Line is an independent, AI-assisted studio project. Real stories and real lyrics, brought to life through next-gen audio tools.</p>   
-        <p class="copyright-text">Our County Line &copy; 2026 County Heritage Records</p>
+    </section>
+
+    <!-- ===================================================================
+         5. FOOTER
+         =================================================================== -->
+    <footer class="site-footer">
+        <p>Our County Line is an independent, AI-assisted studio project. Real stories and real lyrics, brought to life through next-gen audio tools.</p>
+        <p class="copyright-owner">Our County Line &copy; 2026 County Heritage Records</p>
     </footer>
 
+    <!-- ===================================================================
+         6. PERSISTENT BOTTOM TRAY (Full-Color Social & DSP Icons)
+         =================================================================== -->
+    <nav class="bottom-dock" aria-label="Streaming and Social Links">
+        <div class="dock-list">
+            <a href="https://www.youtube.com/@OurCountyLine" target="_blank" rel="me noopener" class="dock-item" title="YouTube" aria-label="YouTube">
+                <span class="dock-badge brand-youtube"><i class="fab fa-youtube"></i></span>
+                <span class="dock-label">YouTube</span>
+            </a>
+            <a href="https://www.instagram.com/ourcountyline/" target="_blank" rel="me noopener" class="dock-item" title="Instagram" aria-label="Instagram">
+                <span class="dock-badge brand-instagram"><i class="fab fa-instagram"></i></span>
+                <span class="dock-label">Instagram</span>
+            </a>
+            <a href="https://www.facebook.com/OurCountyLine" target="_blank" rel="me noopener" class="dock-item" title="Facebook" aria-label="Facebook">
+                <span class="dock-badge brand-facebook"><i class="fab fa-facebook-f"></i></span>
+                <span class="dock-label">Facebook</span>
+            </a>
+            <a href="https://www.tiktok.com/@ourcountyline" target="_blank" rel="me noopener" class="dock-item" title="TikTok" aria-label="TikTok">
+                <span class="dock-badge brand-tiktok"><i class="fab fa-tiktok"></i></span>
+                <span class="dock-label">TikTok</span>
+            </a>
+            <a href="https://music.apple.com/us/artist/our-county-line/1878001942" target="_blank" rel="me noopener" class="dock-item" title="Apple Music" aria-label="Apple Music">
+                <span class="dock-badge brand-apple"><i class="fab fa-apple"></i></span>
+                <span class="dock-label">Apple Music</span>
+            </a>
+            <a href="https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb" target="_blank" rel="me noopener" class="dock-item" title="Spotify" aria-label="Spotify">
+                <span class="dock-badge brand-spotify"><i class="fab fa-spotify"></i></span>
+                <span class="dock-label">Spotify</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const primaryNav = document.getElementById('primaryNav');
+        if (menuBtn && primaryNav) {
+            menuBtn.addEventListener('click', () => {
+                const isOpen = primaryNav.classList.toggle('open');
+                menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        }
+    });
+    </script>
 </body>
 </html>

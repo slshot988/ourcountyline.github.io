@@ -858,23 +858,58 @@ a {
         padding: 18px 16px 24px;
     }
 
-    /* Mobile Hero: Fixed compact height/aspect-friendly card so text + 3 DSP buttons never clip */
+    /* Mobile Hero: Keep 1:1 square artwork clear, compact single-row DSP buttons at bottom */
     .latest-hero-card {
-        aspect-ratio: auto;
-        min-height: 360px;
+        aspect-ratio: 1 / 1;
+        min-height: 320px;
     }
 
     .latest-hero-scrim {
         background: linear-gradient(
             0deg,
-            rgba(10, 10, 10, 0.96) 0%,
-            rgba(43, 24, 16, 0.82) 60%,
-            rgba(10, 10, 10, 0.4) 100%
+            rgba(10, 10, 10, 0.94) 0%,
+            rgba(43, 24, 16, 0.76) 42%,
+            rgba(10, 10, 10, 0.05) 68%,
+            rgba(10, 10, 10, 0) 100%
         );
     }
 
     .latest-hero-content {
-        padding: 20px;
+        padding: 14px 16px;
+        width: 100%;
+    }
+
+    .hero-badge {
+        font-size: 0.65rem;
+        padding: 3px 8px;
+        margin-bottom: 6px;
+    }
+
+    .latest-hero-title {
+        font-size: 1.3rem;
+        margin-bottom: 4px;
+    }
+
+    .latest-hero-teaser {
+        font-size: 0.82rem;
+        line-height: 1.4;
+        -webkit-line-clamp: 2;
+        margin-bottom: 10px;
+    }
+
+    .hero-dsp-row {
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .hero-dsp-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 6px;
+        font-size: 0.7rem;
+        letter-spacing: 0.3px;
+        gap: 5px;
+        white-space: nowrap;
     }
 
     .merch-ad-media {
@@ -921,5 +956,168 @@ a {
     .modal-art-block {
         max-width: 220px;
         margin: 0 auto;
+    }
+}
+
+/* ==========================================================================
+   8. ABOUT PAGE MODULAR ALTERNATING BANDS
+   ========================================================================== */
+.about-band {
+    width: 100%;
+    padding: 48px 24px;
+}
+
+.about-band--dark {
+    background: linear-gradient(180deg, #1E110B 0%, var(--coffee-deep) 100%);
+    color: var(--cream);
+    border-bottom: 3px solid var(--gold);
+}
+
+.about-band--light {
+    background-color: #E8DCC2;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 50% 20%, rgba(248, 242, 228, 0.72) 0%, rgba(212, 195, 161, 0.55) 100%);
+    color: var(--coffee-deep);
+    border-bottom: 3px solid var(--bg-black);
+}
+
+.about-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.about-page-title {
+    margin: 0 0 24px 0;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--gold-bright);
+}
+
+.about-section-heading {
+    margin: 0 0 12px 0;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.about-band--light .about-section-heading {
+    color: var(--bg-black);
+    border-bottom-color: var(--bg-black);
+}
+
+.about-band--dark .about-section-heading {
+    color: var(--gold-bright);
+}
+
+.about-lead {
+    max-width: 780px;
+    margin: 16px auto 32px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    text-align: center;
+    font-style: italic;
+}
+
+.about-band--dark .about-lead {
+    color: var(--cream-muted);
+}
+
+.about-band--light .about-lead {
+    color: var(--coffee);
+}
+
+.about-hero-photo {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 28px;
+    border-radius: 6px;
+    border: 3px solid var(--gold);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+}
+
+.about-prose {
+    max-width: 860px;
+    margin: 0 auto;
+    font-size: 1.02rem;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.persona-card {
+    margin-bottom: 36px;
+    padding: 28px;
+    border-radius: 6px;
+}
+
+.persona-card:last-child {
+    margin-bottom: 0;
+}
+
+.about-band--light .persona-card {
+    background-color: rgba(245, 239, 224, 0.72);
+    border: 2px solid var(--coffee-mid);
+    box-shadow: 0 8px 22px rgba(43, 24, 16, 0.1);
+}
+
+.about-band--dark .persona-card {
+    background-color: rgba(10, 10, 10, 0.35);
+    border: 2px solid rgba(198, 151, 84, 0.45);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.persona-heading {
+    margin: 0 0 18px 0;
+    font-size: 1.45rem;
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.about-band--light .persona-heading {
+    color: var(--coffee-deep);
+}
+
+.about-band--dark .persona-heading {
+    color: var(--gold-bright);
+}
+
+.persona-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 760px;
+    margin: 0 auto 22px;
+}
+
+.persona-gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 4px;
+    border: 2px solid var(--bg-black);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    display: block;
+}
+
+@media screen and (max-width: 768px) {
+    .about-band {
+        padding: 32px 16px;
+    }
+
+    .persona-card {
+        padding: 18px;
+    }
+
+    .persona-gallery {
+        grid-template-columns: 1fr;
+        gap: 14px;
     }
 }
