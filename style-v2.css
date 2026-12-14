@@ -897,19 +897,22 @@ a {
     }
 
     .latest-hero-info {
-        flex-direction: row;
-        align-items: center;
-        gap: 8px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
     }
 
     .hero-badge {
-        font-size: 0.6rem;
-        padding: 3px 7px;
+        font-size: 0.58rem;
+        padding: 2px 6px;
         flex-shrink: 0;
     }
 
     .latest-hero-title {
-        font-size: 1rem;
+        font-size: clamp(0.88rem, 3.8vw, 1.05rem);
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
     }
 
     .hero-dsp-row {
