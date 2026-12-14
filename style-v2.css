@@ -1207,3 +1207,216 @@ a {
         gap: 14px;
     }
 }
+
+/* ==========================================================================
+   9. NATIVE JOIN THE LINE FORM PAGE (join.html)
+   ========================================================================== */
+.join-wrap {
+    min-height: calc(100vh - 180px);
+    padding: 48px 24px 64px;
+}
+
+.join-card {
+    max-width: 680px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #1E110B 0%, var(--coffee-deep) 100%);
+    color: var(--cream);
+    border: 3px solid var(--bg-black);
+    border-top: 6px solid var(--gold);
+    border-radius: 8px;
+    padding: 36px 32px;
+    box-shadow: 0 16px 40px rgba(43, 24, 16, 0.35);
+    text-align: left;
+}
+
+.join-title {
+    margin: 0 0 10px 0;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    color: var(--gold-bright);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.join-intro {
+    margin: 0 0 8px 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--cream-muted);
+}
+
+.join-required-note {
+    margin: 0 0 24px 0;
+    font-size: 0.82rem;
+    color: var(--gold);
+}
+
+.join-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.join-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.join-field--full {
+    grid-column: 1 / -1;
+}
+
+.join-field label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--cream);
+}
+
+.join-field label .req {
+    color: var(--gold-bright);
+}
+
+.join-field input,
+.join-field select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 4px;
+    border: 2px solid var(--coffee-mid);
+    background-color: var(--cream);
+    color: var(--bg-black);
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.join-field input:focus,
+.join-field select:focus {
+    outline: none;
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 0 3px rgba(223, 184, 120, 0.25);
+}
+
+.join-field.has-error input,
+.join-field.has-error select {
+    border-color: #e05a47;
+}
+
+.join-error {
+    display: none;
+    font-size: 0.8rem;
+    color: #ff9a8b;
+}
+
+.join-field.has-error .join-error {
+    display: block;
+}
+
+.join-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 26px;
+    flex-wrap: wrap;
+}
+
+.join-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 28px;
+    background-color: var(--gold);
+    color: var(--bg-black);
+    border: 2px solid var(--bg-black);
+    border-radius: 4px;
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.join-submit-btn:hover:not(:disabled) {
+    background-color: var(--gold-bright);
+    transform: translateY(-2px);
+}
+
+.join-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.join-clear-btn {
+    background: transparent;
+    border: 1px solid rgba(245, 239, 224, 0.3);
+    color: var(--cream-muted);
+    padding: 11px 18px;
+    border-radius: 4px;
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.join-clear-btn:hover {
+    border-color: var(--gold);
+    color: var(--cream);
+}
+
+.join-status {
+    display: none;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.join-status.error {
+    display: block;
+    background-color: rgba(224, 90, 71, 0.16);
+    border: 1px solid #e05a47;
+    color: #ffb8ae;
+}
+
+.join-success {
+    display: none;
+    text-align: center;
+    padding: 24px 12px;
+}
+
+.join-success i {
+    font-size: 3rem;
+    color: var(--gold-bright);
+    margin-bottom: 12px;
+}
+
+.join-success h2 {
+    margin: 0 0 10px 0;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+}
+
+.join-success p {
+    margin: 0 auto 20px;
+    max-width: 480px;
+    color: var(--cream-muted);
+    line-height: 1.6;
+}
+
+@media screen and (max-width: 768px) {
+    .join-wrap {
+        padding: 28px 16px 48px;
+    }
+
+    .join-card {
+        padding: 24px 18px;
+    }
+
+    .join-grid {
+        grid-template-columns: 1fr;
+    }
+}
