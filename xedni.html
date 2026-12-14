@@ -8,7 +8,7 @@
     <meta name="robots" content="noindex, nofollow">
 
     <!-- GLOBAL V2 STYLESHEET & ICONS -->
-    <link rel="stylesheet" href="style-v2.css?v=10">
+    <link rel="stylesheet" href="style-v2.css?v=11">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- FAVICON -->
@@ -105,9 +105,12 @@
             </div>
 
             <div class="music-tabs-container">
-                <div class="tabs-scroll-wrap" id="tabsScrollWrap">
+                <div class="tabs-scroll-wrap at-start" id="tabsScrollWrap">
+                    <button type="button" class="tabs-scroll-arrow tabs-scroll-arrow--left" id="tabsScrollArrowLeft" aria-label="Scroll left for previous music tabs">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
                     <div class="tabs-header" id="tabsHeader"></div>
-                    <button type="button" class="tabs-scroll-arrow" id="tabsScrollArrow" aria-label="Scroll for more music tabs">
+                    <button type="button" class="tabs-scroll-arrow tabs-scroll-arrow--right" id="tabsScrollArrow" aria-label="Scroll right for more music tabs">
                         <i class="fas fa-chevron-right"></i>
                     </button>
                 </div>
@@ -284,18 +287,28 @@
             isFirstTab = false;
         }
 
-        // --- Mobile Tabs Scroll Indicator ---
+        // --- Mobile Tabs Scroll Indicator (Left & Right) ---
         const tabsScrollWrap = document.getElementById('tabsScrollWrap');
+        const tabsScrollArrowLeft = document.getElementById('tabsScrollArrowLeft');
         const tabsScrollArrow = document.getElementById('tabsScrollArrow');
         const updateTabsScrollUI = () => {
             if (!tabsScrollWrap || !tabsHeader) return;
+            const atStart = tabsHeader.scrollLeft <= 4;
             const atEnd = tabsHeader.scrollLeft + tabsHeader.clientWidth >= tabsHeader.scrollWidth - 4;
+            tabsScrollWrap.classList.toggle('at-start', atStart);
             tabsScrollWrap.classList.toggle('at-end', atEnd);
         };
-        if (tabsScrollArrow && tabsHeader) {
-            tabsScrollArrow.addEventListener('click', () => {
-                tabsHeader.scrollBy({ left: 180, behavior: 'smooth' });
-            });
+        if (tabsHeader) {
+            if (tabsScrollArrowLeft) {
+                tabsScrollArrowLeft.addEventListener('click', () => {
+                    tabsHeader.scrollBy({ left: -180, behavior: 'smooth' });
+                });
+            }
+            if (tabsScrollArrow) {
+                tabsScrollArrow.addEventListener('click', () => {
+                    tabsHeader.scrollBy({ left: 180, behavior: 'smooth' });
+                });
+            }
             tabsHeader.addEventListener('scroll', updateTabsScrollUI, { passive: true });
             window.addEventListener('resize', updateTabsScrollUI);
             updateTabsScrollUI();
