@@ -365,13 +365,26 @@
             const origHTML = submitBtn.innerHTML;
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
 
+            const payload = {};
+            new FormData(form).forEach((value, key) => {
+                if (key !== '_honey') payload[key] = value;
+            });
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
+
             fetch(ENDPOINT, {
                 method: 'POST',
-                headers: { 'Accept': 'application/json' },
-                body: new FormData(form)
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload),
+                signal: controller.signal
             })
             .then(res => res.json().then(json => ({ ok: res.ok, json })))
             .then(r => {
+                clearTimeout(timeoutId);
                 if (!r.ok || (r.json && (r.json.success === 'false' || r.json.success === false))) {
                     throw new Error((r.json && r.json.message) || 'Submission failed');
                 }
@@ -383,9 +396,12 @@
                 successBox.style.display = 'block';
                 successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             })
-            .catch(() => {
+            .catch(err => {
+                clearTimeout(timeoutId);
                 statusBox.className = 'join-status error';
-                statusBox.textContent = 'Something went wrong sending your signup. Please try again or email business@ourcountyline.com.';
+                statusBox.textContent = (err && err.name === 'AbortError')
+                    ? 'The mail server is taking too long to respond. Please try again or email business@ourcountyline.com.'
+                    : 'Something went wrong sending your signup. Please try again or email business@ourcountyline.com.';
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = origHTML;
             });
