@@ -555,8 +555,7 @@ a {
 }
 
 .tab-layout.has-art {
-    grid-template-columns: repeat(2, minmax(0, 520px));
-    justify-content: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .tab-album-art-container {
