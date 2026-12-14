@@ -8,7 +8,7 @@
     <meta name="robots" content="noindex, nofollow">
 
     <!-- GLOBAL V2 STYLESHEET & ICONS -->
-    <link rel="stylesheet" href="style-v2.css?v=12">
+    <link rel="stylesheet" href="style-v2.css?v=13">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- FAVICON -->
@@ -74,18 +74,27 @@
                 </div>
             </article>
 
-            <!-- Right: Merch Ad Block -->
+            <!-- Right: Endless Merch Carousel Block -->
             <aside class="merch-ad-card" aria-label="Featured Merch">
-                <div class="merch-ad-media">
+                <div class="merch-ad-media" id="merchCarousel">
                     <span class="merch-ad-badge">Official Merch</span>
-                    <img src="https://d123s6f1z9g2wk.cloudfront.net/files/2026/07/20260720183636-1f18469f-042b-66b2-adac-3e735d29c310.jpg?revision=1787155224156&s=1024" alt="Our County Line Featured Merch">
+                    <button type="button" class="merch-nav-btn merch-nav-btn--prev" id="merchPrevBtn" aria-label="Previous merch item">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <a id="merchImageLink" href="https://shop.ourcountyline.com/product/30203800" target="_blank" rel="noopener" class="merch-ad-media-link">
+                        <img id="merchImage" src="https://d123s6f1z9g2wk.cloudfront.net/files/2026/07/20260720183636-1f18469f-042b-66b2-adac-3e735d29c310.jpg?revision=1787155224156&s=1024" alt="What Sets You On Fire T-Shirt - Our County Line Merch">
+                    </a>
+                    <button type="button" class="merch-nav-btn merch-nav-btn--next" id="merchNextBtn" aria-label="Next merch item">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <div class="merch-dots" id="merchDots" aria-label="Merch item indicators"></div>
                 </div>
                 <div class="merch-ad-body">
                     <div>
                         <h3 class="merch-ad-title">Official County Line Gear</h3>
                         <p class="merch-ad-copy">Rep Our County Line with our featured release merch—available now in the official store.</p>
                     </div>
-                    <a href="https://shop.ourcountyline.com/product/30203800" target="_blank" rel="noopener" class="merch-ad-cta">
+                    <a id="merchCtaLink" href="https://shop.ourcountyline.com/product/30203800" target="_blank" rel="noopener" class="merch-ad-cta">
                         <i class="fas fa-shopping-bag"></i> Shop This Item
                     </a>
                 </div>
@@ -188,6 +197,7 @@
 
     <!-- DATA & UI LOGIC -->
     <script src="trackData.js"></script>
+    <script src="merchData.js"></script>
     <script src="analytics.js" defer></script>
     <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -313,6 +323,67 @@
             tabsHeader.addEventListener('scroll', updateTabsScrollUI, { passive: true });
             window.addEventListener('resize', updateTabsScrollUI);
             updateTabsScrollUI();
+        }
+
+        // --- Endless Official Merch Carousel ---
+        if (typeof merchItems !== 'undefined' && merchItems.length > 0) {
+            let merchIdx = 0;
+            const merchImg = document.getElementById('merchImage');
+            const merchImgLink = document.getElementById('merchImageLink');
+            const merchCtaLink = document.getElementById('merchCtaLink');
+            const merchDots = document.getElementById('merchDots');
+            const merchCarousel = document.getElementById('merchCarousel');
+            const prevBtn = document.getElementById('merchPrevBtn');
+            const nextBtn = document.getElementById('merchNextBtn');
+
+            const renderDots = () => {
+                if (!merchDots) return;
+                merchDots.innerHTML = '';
+                merchItems.forEach((_, idx) => {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'merch-dot' + (idx === merchIdx ? ' active' : '');
+                    dot.setAttribute('aria-label', 'Show merch item ' + (idx + 1));
+                    dot.addEventListener('click', () => showMerch(idx));
+                    merchDots.appendChild(dot);
+                });
+            };
+
+            const showMerch = (nextIdx) => {
+                merchIdx = (nextIdx + merchItems.length) % merchItems.length;
+                const item = merchItems[merchIdx];
+                if (merchImg) {
+                    merchImg.style.opacity = '0.35';
+                    merchImg.src = item.image;
+                    merchImg.alt = item.alt;
+                    merchImg.onload = () => { merchImg.style.opacity = '1'; };
+                    setTimeout(() => { merchImg.style.opacity = '1'; }, 250);
+                }
+                if (merchImgLink) merchImgLink.href = item.url;
+                if (merchCtaLink) merchCtaLink.href = item.url;
+                if (merchDots) {
+                    Array.from(merchDots.children).forEach((dot, idx) => {
+                        dot.classList.toggle('active', idx === merchIdx);
+                    });
+                }
+            };
+
+            renderDots();
+            if (prevBtn) prevBtn.addEventListener('click', () => showMerch(merchIdx - 1));
+            if (nextBtn) nextBtn.addEventListener('click', () => showMerch(merchIdx + 1));
+
+            if (merchCarousel) {
+                let touchStartX = 0;
+                merchCarousel.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                merchCarousel.addEventListener('touchend', (e) => {
+                    const diff = e.changedTouches[0].screenX - touchStartX;
+                    if (Math.abs(diff) > 40) {
+                        showMerch(diff < 0 ? merchIdx + 1 : merchIdx - 1);
+                    }
+                }, { passive: true });
+            }
         }
     });
 

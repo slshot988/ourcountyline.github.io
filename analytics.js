@@ -44,8 +44,8 @@
             return;
         }
 
-        // 2. Featured Merch Ad CTA
-        if (link.classList.contains('merch-ad-cta')) {
+        // 2. Featured Merch Ad CTA or Image Link
+        if (link.classList.contains('merch-ad-cta') || link.classList.contains('merch-ad-media-link')) {
             sendGA('shop_click', { placement: 'merch_ad', link_url: href });
             sendFB('ViewContent', { content_name: 'Merch-Ad-CTA' });
             return;

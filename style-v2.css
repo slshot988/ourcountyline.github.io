@@ -307,12 +307,79 @@ a {
     border-bottom: 2px solid var(--bg-black);
 }
 
+.merch-ad-media-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .merch-ad-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center top;
     display: block;
+    transition: opacity 0.22s ease, transform 0.3s ease;
+}
+
+.merch-ad-media:hover img {
+    transform: scale(1.02);
+}
+
+.merch-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: rgba(10, 10, 10, 0.78);
+    color: var(--gold-bright);
+    border: 2px solid var(--gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    z-index: 4;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.merch-nav-btn:hover {
+    background-color: var(--bg-black);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.merch-nav-btn--prev { left: 10px; }
+.merch-nav-btn--next { right: 10px; }
+
+.merch-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background-color: rgba(10, 10, 10, 0.65);
+    z-index: 4;
+}
+
+.merch-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: rgba(245, 239, 224, 0.4);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.merch-dot.active {
+    background-color: var(--gold-bright);
+    transform: scale(1.25);
 }
 
 .merch-ad-badge {
