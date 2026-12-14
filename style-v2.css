@@ -1099,13 +1099,13 @@ a {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
-    max-width: 760px;
+    max-width: 720px;
     margin: 0 auto 22px;
 }
 
 .persona-gallery img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
     object-position: center top;
     border-radius: 4px;
