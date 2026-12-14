@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Our County Line | Rock Country with Celtic Flare</title>
     <meta name="description" content="Rock Country with Celtic Flare. Written with heart. Forged in the Fire. Welcome to the place where the mist of the Highlands meets the dust of our American backroads.">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="canonical" href="https://www.ourcountyline.com/" />
 
     <meta name="facebook-domain-verification" content="mznfz0kkct6lxno4dykc5ja1ol3ws1" />
@@ -370,8 +370,8 @@
     src="https://www.facebook.com/tr?id=1265745674887608&ev=PageView&noscript=1"/>
     </noscript>
     
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style-v2.css?v=12">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- FAVICON ARCHITECTURE: REPLACES GENERIC GLOBE WITH BRAND LOGO -->
     <link rel="icon" href="images/ocl_logo_transparent.png" type="image/png">
@@ -379,75 +379,152 @@
 
 </head>
 <body>
-    <section class="hero">
-        <a href="/" title="Our County Line Home">
-            <img src="images/OCL2k.png" alt="Our County Line Logo" class="main-logo">
-        </a>
-        <h1>OUR COUNTY LINE</h1>
-        
-            <div class="social-icons">
 
-                <a href="about.html" title="About Us" aria-label="About Our County Line"
-                onclick="fbq('track', 'ViewContent', {content_name: 'Header-About'});">
-                <i class="fas fa-info-circle"></i></a>
+    <!-- ===================================================================
+         1. TOP NAVIGATION BAR (Nav Links Left, Logo Top-Right)
+         =================================================================== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
 
-                <a href="https://www.youtube.com/@OurCountyLine" target="_blank" rel="me noopener" title="YouTube" aria-label="Our County Line on YouTube"
-                onclick="fbq('track', 'Contact', {content_name: 'Header-YouTube'});">
-                <i class="fab fa-youtube"></i></a>
+            <nav class="nav-links" id="primaryNav" aria-label="Primary Navigation">
+                <a href="about.html">About Us</a>
+                <a href="https://shop.ourcountyline.com/" target="_blank" rel="noopener" class="nav-shop">Shop</a>
+                <a href="join.html">Join the Line</a>
+                <a href="mailto:contact@ourcountyline.com">Contact Us</a>
+                <a href="https://www.countyheritagerecords.com" target="_blank" rel="noopener">County Heritage Records</a>
+                <a href="https://www.countyheritagerecords.com/our-county-line/epk" target="_blank" rel="noopener">Our EPK</a>
+            </nav>
 
-                <a href="https://www.instagram.com/ourcountyline/" target="_blank" rel="me noopener" title="Instagram" aria-label="Our County Line on Instagram"
-                onclick="fbq('track', 'Contact', {content_name: 'Header-Instagram'});">
-                <i class="fab fa-instagram"></i></a>
-
-                <a href="https://www.facebook.com/OurCountyLine" target="_blank" rel="me noopener" title="Facebook" aria-label="Our County Line on Facebook"
-                onclick="fbq('track', 'Contact', {content_name: 'Header-Facebook'});">
-                <i class="fab fa-facebook"></i></a>
-
-                <a href="https://www.tiktok.com/@ourcountyline" target="_blank" rel="me noopener" title="TikTok" aria-label="Our County Line on TikTok"
-                onclick="fbq('track', 'Contact', {content_name: 'Header-TikTok'});">
-                <i class="fab fa-tiktok"></i></a>
-
-                <a href="https://music.apple.com/us/artist/our-county-line/1878001942" target="_blank" rel="me noopener" title="Apple Music" aria-label="Our County Line on Apple Music"
-                onclick="fbq('track', 'ViewContent', {content_name: 'Header-Apple-ArtistPage'});">
-                <i class="fab fa-apple"></i></a>
-
-                <a href="https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb?si=mRmfm776SIW904A2ABf7hg" target="_blank" rel="me noopener" title="Spotify" aria-label="Our County Line on Spotify"
-                onclick="fbq('track', 'ViewContent', {content_name: 'Header-Spotify-ArtistPage'});">
-                <i class="fab fa-spotify"></i></a>
-
-                <a href="https://shop.ourcountyline.com/" class="shop-icon" target="_blank" title="Shop" onclick="fbq('track', 'ViewContent', {content_name: 'Header-Shop'});">
-                <i class="fas fa-shopping-cart"></i>
-                </a>
-
-                <a href="mailto:contact@ourcountyline.com" title="Email Us"
-                onclick="fbq('track', 'Contact', {content_name: 'Header-EmailDirect'});">
-                <i class="fas fa-envelope"></i></a>
-
-                <a href="https://forms.gle/j29K3UFFiDST3AZn9" target="_blank" title="Join the Line"
-                onclick="fbq('track', 'Lead', {content_name: 'Header-JoinTheLine'});">
-                <i class="fas fa-user-plus"></i></a>
-            </div>
-
-        <p class="tagline">Rock Country with Celtic Flare. Written with heart.  Forged in the fire.</p>
-
-<!-- MULTI-TAB MUSIC SECTION -->
-        <div class="music-tabs-container">
-            <!-- Dynamic Tab Buttons will inject here -->
-            <div class="tabs-header" id="tabsHeader"></div>
-            
-            <!-- Dynamic Track Lists will inject here -->
-            <div class="tabs-content-area" id="tabsContent"></div>
+            <a href="/" class="brand-right" title="Our County Line Home">
+                <h1 class="brand-title">Our County Line</h1>
+                <img src="images/OCL2k.png" alt="Our County Line Logo" class="brand-logo">
+            </a>
         </div>
+    </header>
 
+    <!-- ===================================================================
+         2. HERO SECTION: LATEST RELEASE (16:9) + MERCH AD RAIL
+         =================================================================== -->
+    <section class="hero-band" aria-label="Latest Release and Featured Merch">
+        <div class="hero-grid">
 
+            <!-- Left: Latest Release Hero (Auto-populated from trackData.js) -->
+            <article class="latest-hero-card">
+                <img id="heroReleaseArt" src="images/willyoucall-personacover.jpg" alt="Latest Release Artwork" class="latest-hero-bg">
+                <div class="latest-hero-scrim"></div>
+
+                <div class="latest-hero-content">
+                    <div class="latest-hero-info">
+                        <span class="hero-badge">Latest Release</span>
+                        <h2 id="heroReleaseTitle" class="latest-hero-title">Will You Call Me When You're Cold</h2>
+                    </div>
+                    <p id="heroReleaseTeaser" class="latest-hero-teaser">This Christmas season, My soul is still calling your name.... Will you call me when you're cold?</p>
+
+                    <div class="hero-dsp-row">
+                        <a id="heroSpotifyBtn" href="https://open.spotify.com/track/3MmoyqM7oETS73LQ3bzZKc" target="_blank" rel="noopener" class="hero-dsp-btn btn-spotify">
+                            <i class="fab fa-spotify"></i> Spotify
+                        </a>
+                        <a id="heroAppleBtn" href="https://music.apple.com/us/album/will-you-call-me-when-youre-cold/6834545333" target="_blank" rel="noopener" class="hero-dsp-btn btn-apple">
+                            <i class="fab fa-apple"></i> Apple Music
+                        </a>
+                        <a id="heroYoutubeBtn" href="https://www.youtube.com/watch?v=78Qn21DAatQ" target="_blank" rel="noopener" class="hero-dsp-btn btn-youtube">
+                            <i class="fab fa-youtube"></i> YouTube
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Right: Merch Ad Block -->
+            <aside class="merch-ad-card" aria-label="Featured Merch">
+                <div class="merch-ad-media">
+                    <span class="merch-ad-badge">Official Merch</span>
+                    <img src="https://d123s6f1z9g2wk.cloudfront.net/files/2026/07/20260720183636-1f18469f-042b-66b2-adac-3e735d29c310.jpg?revision=1787155224156&s=1024" alt="Our County Line Featured Merch">
+                </div>
+                <div class="merch-ad-body">
+                    <div>
+                        <h3 class="merch-ad-title">Official County Line Gear</h3>
+                        <p class="merch-ad-copy">Rep Our County Line with our featured release merch—available now in the official store.</p>
+                    </div>
+                    <a href="https://shop.ourcountyline.com/product/30203800" target="_blank" rel="noopener" class="merch-ad-cta">
+                        <i class="fas fa-shopping-bag"></i> Shop This Item
+                    </a>
+                </div>
+            </aside>
+
+        </div>
     </section>
 
-    <footer>
-        <p class="copyright-text">Our County Line is an independent, AI-assisted studio project. Real stories and real lyrics, brought to life through next-gen audio tools.</p>   
-        <p class="copyright-text">Our County Line &copy; 2026 County Heritage Records</p>
+    <!-- ===================================================================
+         3. MODULAR TABBED MUSIC CATALOG
+         =================================================================== -->
+    <div class="catalog-section-wrap">
+        <main class="catalog-section">
+            <div class="catalog-header">
+                <h2 class="catalog-heading">The Music</h2>
+                <p class="catalog-tagline">Rock Country with Celtic Flare. Written with heart. Forged in the fire.</p>
+            </div>
+
+            <div class="music-tabs-container">
+                <div class="tabs-scroll-wrap at-start" id="tabsScrollWrap">
+                    <button type="button" class="tabs-scroll-arrow tabs-scroll-arrow--left" id="tabsScrollArrowLeft" aria-label="Scroll left for previous music tabs">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="tabs-header" id="tabsHeader"></div>
+                    <button type="button" class="tabs-scroll-arrow tabs-scroll-arrow--right" id="tabsScrollArrow" aria-label="Scroll right for more music tabs">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="tabs-content-area" id="tabsContent"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===================================================================
+         4. FOOTER
+         =================================================================== -->
+    <footer class="site-footer">
+        <p>Our County Line is an independent, AI-assisted studio project. Real stories and real lyrics, brought to life through next-gen audio tools.</p>
+        <p class="copyright-owner">Our County Line &copy; 2026 County Heritage Records</p>
     </footer>
 
-<!-- HIGH-CONVERSION DYNAMIC SQUEEZE MODAL CONTAINER -->
+    <!-- ===================================================================
+         5. PERSISTENT BOTTOM TRAY (Full-Color Social & DSP Icons)
+         =================================================================== -->
+    <nav class="bottom-dock" aria-label="Streaming and Social Links">
+        <div class="dock-list">
+            <a href="https://www.youtube.com/@OurCountyLine" target="_blank" rel="me noopener" class="dock-item" title="YouTube" aria-label="YouTube">
+                <span class="dock-badge brand-youtube"><i class="fab fa-youtube"></i></span>
+                <span class="dock-label">YouTube</span>
+            </a>
+            <a href="https://www.instagram.com/ourcountyline/" target="_blank" rel="me noopener" class="dock-item" title="Instagram" aria-label="Instagram">
+                <span class="dock-badge brand-instagram"><i class="fab fa-instagram"></i></span>
+                <span class="dock-label">Instagram</span>
+            </a>
+            <a href="https://www.facebook.com/OurCountyLine" target="_blank" rel="me noopener" class="dock-item" title="Facebook" aria-label="Facebook">
+                <span class="dock-badge brand-facebook"><i class="fab fa-facebook-f"></i></span>
+                <span class="dock-label">Facebook</span>
+            </a>
+            <a href="https://www.tiktok.com/@ourcountyline" target="_blank" rel="me noopener" class="dock-item" title="TikTok" aria-label="TikTok">
+                <span class="dock-badge brand-tiktok"><i class="fab fa-tiktok"></i></span>
+                <span class="dock-label">TikTok</span>
+            </a>
+            <a href="https://music.apple.com/us/artist/our-county-line/1878001942" target="_blank" rel="me noopener" class="dock-item" title="Apple Music" aria-label="Apple Music">
+                <span class="dock-badge brand-apple"><i class="fab fa-apple"></i></span>
+                <span class="dock-label">Apple Music</span>
+            </a>
+            <a href="https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb" target="_blank" rel="me noopener" class="dock-item" title="Spotify" aria-label="Spotify">
+                <span class="dock-badge brand-spotify"><i class="fab fa-spotify"></i></span>
+                <span class="dock-label">Spotify</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ===================================================================
+         6. LINER NOTES MODAL
+         =================================================================== -->
     <div id="linerNotesModal" class="modal-overlay" onclick="closeLinerNotes()">
         <div class="modal-content" onclick="event.stopPropagation()">
             <span class="modal-close-btn" onclick="closeLinerNotes()">&times;</span>
@@ -458,7 +535,7 @@
                 <div class="modal-text-block">
                     <h4 id="modalTrackTitle">Track Title</h4>
                     <div id="modalTrackLore" class="modal-lore-text"></div>
-                    
+
                     <div class="modal-conversion-actions">
                         <a id="modalSpotifyLink" href="#" target="_blank" rel="noopener" class="modal-platform-btn btn-spotify">
                             <i class="fab fa-spotify"></i> LISTEN ON SPOTIFY
@@ -472,63 +549,81 @@
         </div>
     </div>
 
-<!-- 1. Load the data file -->
+    <!-- DATA & UI LOGIC -->
     <script src="trackData.js"></script>
-
-<!-- 2. UI Rendering and Logic -->
     <script>
     document.addEventListener("DOMContentLoaded", () => {
+        // --- Mobile Nav Toggle ---
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const primaryNav = document.getElementById('primaryNav');
+        if (menuBtn && primaryNav) {
+            menuBtn.addEventListener('click', () => {
+                const isOpen = primaryNav.classList.toggle('open');
+                menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        }
+
+        // --- Sync Latest Release Hero with first track of 'latest' tab ---
+        if (typeof tabLists !== 'undefined' && tabLists.latest && tabLists.latest.tracks.length > 0) {
+            const latestKey = tabLists.latest.tracks[0];
+            const latestTrack = trackDatabase[latestKey];
+            if (latestTrack) {
+                document.getElementById('heroReleaseTitle').innerText = latestTrack.title;
+                document.getElementById('heroReleaseArt').src = latestTrack.linerImage;
+                document.getElementById('heroReleaseArt').alt = latestTrack.title + " Artwork";
+                document.getElementById('heroReleaseTeaser').innerHTML = latestTrack.linerText;
+
+                const spBtn = document.getElementById('heroSpotifyBtn');
+                const apBtn = document.getElementById('heroAppleBtn');
+                const ytBtn = document.getElementById('heroYoutubeBtn');
+
+                if (latestTrack.spotify !== "#") { spBtn.href = latestTrack.spotify; spBtn.style.display = "inline-flex"; } else { spBtn.style.display = "none"; }
+                if (latestTrack.apple !== "#")   { apBtn.href = latestTrack.apple;   apBtn.style.display = "inline-flex"; } else { apBtn.style.display = "none"; }
+                if (latestTrack.youtube !== "#") { ytBtn.href = latestTrack.youtube; ytBtn.style.display = "inline-flex"; } else { ytBtn.style.display = "none"; }
+            }
+        }
+
+        // --- Build Modular Tabbed Catalog ---
         const tabsHeader = document.getElementById('tabsHeader');
         const tabsContent = document.getElementById('tabsContent');
-        
         let isFirstTab = true;
 
-        // Loop through the tabLists to build the UI
         for (const [tabId, tabData] of Object.entries(tabLists)) {
-            
-            // --- BUILD TAB BUTTONS ---
             const tabBtn = document.createElement('button');
             tabBtn.className = `tab-button ${isFirstTab ? 'active' : ''}`;
             tabBtn.innerText = tabData.name;
             tabBtn.setAttribute('data-target', tabId);
-            
+
             tabBtn.addEventListener('click', () => {
-                // Remove active class from all buttons and panes
                 document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
                 document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
-                
-                // Add active class to clicked button and target pane
                 tabBtn.classList.add('active');
                 document.getElementById(tabId).classList.add('active');
             });
             tabsHeader.appendChild(tabBtn);
 
-            // --- BUILD TAB CONTENT PANES ---
             const tabPane = document.createElement('div');
             tabPane.className = `tab-pane ${isFirstTab ? 'active' : ''}`;
             tabPane.id = tabId;
 
-            let paneContentHTML = '';
+            const coverImage = (tabData.image && tabData.image !== "#") ? tabData.image : "images/BandLargeProfile.jpeg";
+            const hasArt = Boolean(coverImage);
+            let paneContentHTML = `<div class="tab-layout ${hasArt ? 'has-art' : ''}">`;
 
-            // --- INJECT ALBUM ART (If it exists and is not "#") ---
-            if (tabData.image && tabData.image !== "#") {
+            if (hasArt) {
                 paneContentHTML += `
                     <div class="tab-album-art-container">
-                        <img src="${tabData.image}" alt="${tabData.name} Artwork" class="tab-album-cover">
+                        <img src="${coverImage}" alt="${tabData.name} Artwork" class="tab-album-cover">
                     </div>
                 `;
             }
 
-            // Generate the track list for this tab
             let trackListHTML = '<div class="tab-tracklist-wrapper">';
             tabData.tracks.forEach((trackKey, index) => {
                 const track = trackDatabase[trackKey];
-                if (!track) return; // Skip if track key has a typo
-                
-                // Format track number (e.g., 01, 02)
+                if (!track) return;
+
                 const trackNum = (index + 1).toString().padStart(2, '0');
-                
-                // Hide DSP buttons if URL is '#' (Not released yet)
                 const spotifyHTML = track.spotify !== "#" ? `<a href="${track.spotify}" target="_blank" rel="noopener" class="track-icon-btn" title="Spotify"><i class="fab fa-spotify"></i></a>` : '';
                 const appleHTML = track.apple !== "#" ? `<a href="${track.apple}" target="_blank" rel="noopener" class="track-icon-btn" title="Apple Music"><i class="fab fa-apple"></i></a>` : '';
                 const youtubeHTML = track.youtube !== "#" ? `<a href="${track.youtube}" target="_blank" rel="noopener" class="track-icon-btn" title="YouTube"><i class="fab fa-youtube"></i></a>` : '';
@@ -548,46 +643,56 @@
                     </div>
                 `;
             });
-            trackListHTML += '</div>';
+            trackListHTML += '</div></div>';
 
-            // Combine Art and Tracklist
             tabPane.innerHTML = paneContentHTML + trackListHTML;
             tabsContent.appendChild(tabPane);
-            
-            isFirstTab = false; // Only the first loop iteration gets the 'active' class
+            isFirstTab = false;
+        }
+
+        // --- Mobile Tabs Scroll Indicator (Left & Right) ---
+        const tabsScrollWrap = document.getElementById('tabsScrollWrap');
+        const tabsScrollArrowLeft = document.getElementById('tabsScrollArrowLeft');
+        const tabsScrollArrow = document.getElementById('tabsScrollArrow');
+        const updateTabsScrollUI = () => {
+            if (!tabsScrollWrap || !tabsHeader) return;
+            const atStart = tabsHeader.scrollLeft <= 4;
+            const atEnd = tabsHeader.scrollLeft + tabsHeader.clientWidth >= tabsHeader.scrollWidth - 4;
+            tabsScrollWrap.classList.toggle('at-start', atStart);
+            tabsScrollWrap.classList.toggle('at-end', atEnd);
+        };
+        if (tabsHeader) {
+            if (tabsScrollArrowLeft) {
+                tabsScrollArrowLeft.addEventListener('click', () => {
+                    tabsHeader.scrollBy({ left: -180, behavior: 'smooth' });
+                });
+            }
+            if (tabsScrollArrow) {
+                tabsScrollArrow.addEventListener('click', () => {
+                    tabsHeader.scrollBy({ left: 180, behavior: 'smooth' });
+                });
+            }
+            tabsHeader.addEventListener('scroll', updateTabsScrollUI, { passive: true });
+            window.addEventListener('resize', updateTabsScrollUI);
+            updateTabsScrollUI();
         }
     });
 
-    // --- MODAL FUNCTIONALITY ---
     function openLinerNotes(trackId) {
         const data = trackDatabase[trackId];
-        if (data) {
-            document.getElementById('modalTrackTitle').innerText = data.title;
-            document.getElementById('modalTrackArt').src = data.linerImage;
-            document.getElementById('modalTrackLore').innerHTML = `<p>${data.linerText}</p>`;
-            
-            const spotifyBtn = document.getElementById('modalSpotifyLink');
-            const appleBtn = document.getElementById('modalAppleLink');
+        if (!data) return;
 
-            // Handle Buttons in Modal if Unreleased
-            if (data.spotify === "#") {
-                spotifyBtn.style.display = "none";
-            } else {
-                spotifyBtn.style.display = "inline-flex";
-                spotifyBtn.href = data.spotify;
-            }
+        document.getElementById('modalTrackTitle').innerText = data.title;
+        document.getElementById('modalTrackArt').src = data.linerImage;
+        document.getElementById('modalTrackLore').innerHTML = `<p>${data.linerText}</p>`;
 
-            if (data.apple === "#") {
-                appleBtn.style.display = "none";
-            } else {
-                appleBtn.style.display = "inline-flex";
-                appleBtn.href = data.apple;
-            }
-            
-            document.getElementById('linerNotesModal').style.display = 'flex';
-        } else {
-            console.error("No liner notes data found for track selector path ID:", trackId);
-        }
+        const spotifyBtn = document.getElementById('modalSpotifyLink');
+        const appleBtn = document.getElementById('modalAppleLink');
+
+        if (data.spotify === "#") { spotifyBtn.style.display = "none"; } else { spotifyBtn.style.display = "inline-flex"; spotifyBtn.href = data.spotify; }
+        if (data.apple === "#")   { appleBtn.style.display = "none"; }   else { appleBtn.style.display = "inline-flex";   appleBtn.href = data.apple; }
+
+        document.getElementById('linerNotesModal').style.display = 'flex';
     }
 
     function closeLinerNotes() {
