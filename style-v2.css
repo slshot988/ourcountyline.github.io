@@ -21,6 +21,7 @@
     --gold-bright: #DFB878;
     --border-trim: #0A0A0A;
     --tray-height: 68px;
+    --font-main: 'Arial Rounded MT Bold', 'Nunito', 'Quicksand', 'Segoe UI', sans-serif;
 }
 
 *, *::before, *::after {
@@ -30,15 +31,15 @@
 html, body {
     margin: 0;
     padding: 0;
-    background-color: var(--cream);
+    background-color: var(--coffee-deep);
     color: var(--coffee-deep);
-    font-family: 'Georgia', serif;
+    font-family: var(--font-main);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
 }
 
 body {
-    padding-bottom: calc(var(--tray-height) + 16px);
+    padding-bottom: 0;
 }
 
 a {
@@ -77,7 +78,7 @@ a {
 
 .nav-links a {
     color: var(--cream);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-main);
     font-size: 0.88rem;
     font-weight: 700;
     letter-spacing: 1.2px;
@@ -176,7 +177,7 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center 22%;
     z-index: 1;
     transition: transform 0.5s ease;
 }
@@ -190,14 +191,14 @@ a {
     inset: 0;
     background: linear-gradient(
         90deg,
-        rgba(10, 10, 10, 0.92) 0%,
-        rgba(43, 24, 16, 0.78) 52%,
-        rgba(10, 10, 10, 0.35) 100%
+        rgba(10, 10, 10, 0.78) 0%,
+        rgba(43, 24, 16, 0.42) 48%,
+        rgba(10, 10, 10, 0.05) 100%
     ),
     linear-gradient(
         0deg,
-        rgba(10, 10, 10, 0.94) 0%,
-        rgba(10, 10, 10, 0.25) 60%,
+        rgba(10, 10, 10, 0.82) 0%,
+        rgba(10, 10, 10, 0.18) 55%,
         transparent 100%
     );
     z-index: 2;
@@ -215,7 +216,7 @@ a {
     display: inline-block;
     background-color: var(--gold);
     color: var(--bg-black);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-main);
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 1.8px;
@@ -256,7 +257,7 @@ a {
     gap: 8px;
     padding: 10px 18px;
     border-radius: 4px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-main);
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 0.6px;
@@ -292,19 +293,20 @@ a {
 .merch-ad-media {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    background: linear-gradient(135deg, var(--coffee-deep) 0%, var(--coffee-mid) 100%);
+    aspect-ratio: 4 / 3;
+    background-color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     border-bottom: 2px solid var(--bg-black);
+    padding: 8px;
 }
 
 .merch-ad-media img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
 }
 
@@ -314,7 +316,7 @@ a {
     left: 12px;
     background-color: var(--bg-black);
     color: var(--gold-bright);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-main);
     font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: 1.5px;
@@ -355,7 +357,7 @@ a {
     padding: 12px 16px;
     background-color: var(--bg-black);
     color: var(--cream);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-main);
     font-size: 0.88rem;
     font-weight: 700;
     letter-spacing: 1.2px;
@@ -372,12 +374,33 @@ a {
 }
 
 /* ==========================================================================
-   3. MODULAR TABBED MUSIC CATALOG SECTION (Off-White Beige Editorial Area)
+   3. MODULAR TABBED MUSIC CATALOG SECTION (Textured Warm Beige Editorial Area)
    ========================================================================== */
+.catalog-section-wrap {
+    background-color: var(--cream);
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 252, 244, 0.65) 0%, rgba(224, 210, 180, 0.55) 100%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(61, 36, 21, 0.025) 0px,
+            rgba(61, 36, 21, 0.025) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(61, 36, 21, 0.02) 0px,
+            rgba(61, 36, 21, 0.02) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+    width: 100%;
+}
+
 .catalog-section {
     max-width: 1280px;
     margin: 0 auto;
-    padding: 36px 24px 48px;
+    padding: 36px 24px 54px;
 }
 
 .catalog-header {
@@ -420,7 +443,7 @@ a {
     border: 2px solid var(--coffee-mid);
     padding: 10px 18px;
     border-radius: 4px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-main);
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 0.8px;
@@ -483,13 +506,13 @@ a {
     border-radius: 3px;
 }
 
-/* Tracklist Rows */
+/* Tracklist Rows (Rich Coffee Card to tie into Header & Footer) */
 .tab-tracklist-wrapper {
-    background-color: #ffffff;
+    background-color: #21130C;
     border: 2px solid var(--bg-black);
     border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 8px 20px rgba(43, 24, 16, 0.08);
+    box-shadow: 0 10px 26px rgba(43, 24, 16, 0.25);
 }
 
 .track-row {
@@ -497,9 +520,13 @@ a {
     align-items: center;
     justify-content: space-between;
     padding: 14px 20px;
-    border-bottom: 1px solid var(--cream-muted);
+    border-bottom: 1px solid rgba(198, 151, 84, 0.16);
     transition: background-color 0.15s ease;
     gap: 12px;
+}
+
+.track-row:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.025);
 }
 
 .track-row:last-child {
@@ -507,7 +534,7 @@ a {
 }
 
 .track-row:hover {
-    background-color: var(--cream);
+    background-color: rgba(198, 151, 84, 0.14);
 }
 
 .track-meta-wrap {
@@ -518,10 +545,10 @@ a {
 }
 
 .track-index {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-main);
     font-weight: 800;
     font-size: 0.85rem;
-    color: var(--saddle);
+    color: var(--gold);
     width: 24px;
     flex-shrink: 0;
 }
@@ -529,7 +556,7 @@ a {
 .track-name {
     font-size: 1.05rem;
     font-weight: 700;
-    color: var(--bg-black);
+    color: var(--cream);
     text-align: left;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -549,28 +576,28 @@ a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--cream);
-    color: var(--coffee-deep);
-    border: 1px solid var(--coffee-mid);
+    background-color: rgba(245, 239, 224, 0.08);
+    color: var(--cream);
+    border: 1px solid rgba(198, 151, 84, 0.4);
     font-size: 0.95rem;
     transition: all 0.2s ease;
 }
 
 .track-icon-btn:hover {
-    background-color: var(--bg-black);
-    color: var(--gold-bright);
-    border-color: var(--bg-black);
+    background-color: var(--gold);
+    color: var(--bg-black);
+    border-color: var(--gold);
     transform: translateY(-2px);
 }
 
 /* ==========================================================================
-   4. FOOTER
+   4. FOOTER (Extends seamlessly behind persistent bottom tray)
    ========================================================================== */
 .site-footer {
     background-color: var(--coffee-deep);
     color: var(--cream-muted);
     border-top: 4px solid var(--bg-black);
-    padding: 28px 24px 32px;
+    padding: 28px 24px calc(var(--tray-height) + 32px);
     text-align: center;
 }
 
@@ -625,7 +652,7 @@ a {
     background-color: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
     color: var(--cream);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-main);
     font-size: 0.8rem;
     font-weight: 600;
     transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
@@ -740,7 +767,7 @@ a {
     gap: 8px;
     padding: 10px 16px;
     border-radius: 4px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-main);
     font-size: 0.82rem;
     font-weight: 700;
     color: #ffffff;
