@@ -9,19 +9,19 @@
 
     <meta name="facebook-domain-verification" content="mznfz0kkct6lxno4dykc5ja1ol3ws1" />
     
-    <!-- OPEN GRAPH / FACEBOOK TAGS (Moved to the top!) -->
+    <!-- OPEN GRAPH / FACEBOOK TAGS -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.ourcountyline.com">
-    <meta property="og:title" content="Our County Line | Barbed Wire and a Sunday Dress">
-    <meta property="og:description" content="Rock Country with Celtic Flare. Written with heart. Forged in the fire. Full Album Available June 9, 2026.">
+    <meta property="og:url" content="https://www.ourcountyline.com/">
+    <meta property="og:title" content="Our County Line | Rock Country with Celtic Flare">
+    <meta property="og:description" content="Rock Country with Celtic Flare. Written with heart. Forged in the fire. Stream 'Barbed Wire and a Sunday Dress' and the latest singles now.">
     <meta property="og:image" content="https://www.ourcountyline.com/images/BWAlbumCover.png">
     <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:height" content="1200">
 
     <!-- TWITTER TAGS -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Our County Line | Barbed Wire and a Sunday Dress">
-    <meta name="twitter:description" content="Rock Country with Celtic Flare. Written with heart. Forged in the fire. Full Album Available June 9, 2026.">
+    <meta name="twitter:title" content="Our County Line | Rock Country with Celtic Flare">
+    <meta name="twitter:description" content="Rock Country with Celtic Flare. Written with heart. Forged in the fire. Stream 'Barbed Wire and a Sunday Dress' and the latest singles now.">
     <meta name="twitter:image" content="https://www.ourcountyline.com/images/BWAlbumCover.png">
 
     <!-- Google tag (gtag.js) -->
@@ -38,39 +38,316 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "MusicGroup",
-      "name": "Our County Line",
-      "url": "https://www.ourcountyline.com",
-      "image": "https://www.ourcountyline.com/images/BWAlbumCover.png",
-      "description": "An independent Country and rock music project.",
-      "genre": [
-        "Country", 
-        "Alt-Country", 
-        "Rock Country",
-        "Pop Country", 
-        "Celtic"
-      ],
-      "sameAs": [
-        "https://www.youtube.com/@OurCountyLine",
-        "https://www.instagram.com/ourcountyline/",
-        "https://www.facebook.com/OurCountyLine",
-        "https://www.tiktok.com/@ourcountyline",
-        "https://music.apple.com/us/artist/our-county-line/1878001942",
-        "https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb"
-      ],
-      "album": [
+      "@graph": [
         {
-          "@type": "MusicAlbum",
-          "name": "Barbed Wire and a Sunday Dress",
-          "datePublished": "2026-06-09",
-          "url": "https://distrokid.com/hyperfollow/ourcountyline/barbed-wire-and-a-sunday-dress",
-          "albumRelease": {
-            "@type": "MusicRelease",
-            "recordLabel": {
-              "@type": "Organization",
-              "name": "County Heritage Records"
-            }
+          "@type": "WebSite",
+          "@id": "https://www.ourcountyline.com/#website",
+          "url": "https://www.ourcountyline.com/",
+          "name": "Our County Line",
+          "publisher": {
+            "@id": "https://www.ourcountyline.com/#artist"
           }
+        },
+        {
+          "@type": "MusicGroup",
+          "@id": "https://www.ourcountyline.com/#artist",
+          "name": "Our County Line",
+          "url": "https://www.ourcountyline.com/",
+          "image": "https://www.ourcountyline.com/images/OCL2k.png",
+          "logo": "https://www.ourcountyline.com/images/OCL2k.png",
+          "description": "Our County Line is an independent Rock Country with Celtic Flare musical artist blending Highlands to Heartland Country, Alt-Country, and Rock.",
+          "genre": [
+            "Country",
+            "Rock Country",
+            "Alt-Country",
+            "Americana",
+            "Celtic"
+          ],
+          "foundingLocation": {
+            "@type": "Place",
+            "name": "Ohio, USA"
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Shaun Shotwell"
+          },
+          "recordLabel": {
+            "@type": "Organization",
+            "name": "County Heritage Records"
+          },
+          "sameAs": [
+            "https://www.youtube.com/@OurCountyLine",
+            "https://www.instagram.com/ourcountyline/",
+            "https://www.facebook.com/OurCountyLine",
+            "https://www.tiktok.com/@ourcountyline",
+            "https://music.apple.com/us/artist/our-county-line/1878001942",
+            "https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb"
+          ],
+          "album": [
+            {
+              "@type": "MusicAlbum",
+              "@id": "https://www.ourcountyline.com/#album-barbed-wire",
+              "name": "Barbed Wire and a Sunday Dress (Deluxe Edition)",
+              "datePublished": "2026-06-09",
+              "image": "https://www.ourcountyline.com/images/DeluxeBarbedWireCover.png",
+              "url": "https://distrokid.com/hyperfollow/ourcountyline/barbed-wire-and-a-sunday-dress",
+              "numTracks": 15,
+              "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+              "albumRelease": {
+                "@type": "MusicRelease",
+                "recordLabel": {
+                  "@type": "Organization",
+                  "name": "County Heritage Records"
+                }
+              },
+              "track": [
+                {
+                  "@type": "MusicRecording",
+                  "name": "Our County Line",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/18wrkIYu1YFx9gMU4yA94I",
+                  "sameAs": [
+                    "https://open.spotify.com/track/18wrkIYu1YFx9gMU4yA94I",
+                    "https://music.apple.com/us/song/our-county-line/6802900069",
+                    "https://www.youtube.com/watch?v=kSL3Uyv06WI"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "What Sets You on Fire",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/6L3D9mU5xEWTCGKtEekxHu",
+                  "sameAs": [
+                    "https://open.spotify.com/track/6L3D9mU5xEWTCGKtEekxHu",
+                    "https://music.apple.com/us/song/what-sets-you-on-fire/6802900070",
+                    "https://www.youtube.com/watch?v=NHxvNlWC66s"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "Barbed Wire and a Sunday Dress",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/1JTDDEYZFFEdgC1imvyhid",
+                  "sameAs": [
+                    "https://open.spotify.com/track/1JTDDEYZFFEdgC1imvyhid",
+                    "https://music.apple.com/us/song/barbed-wire-and-a-sunday-dress/6802900071",
+                    "https://www.youtube.com/watch?v=R47vf3NqFXI"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "Piece of You",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/3Y89ipf3wGZLLuHUfSlUZ2",
+                  "sameAs": [
+                    "https://open.spotify.com/track/3Y89ipf3wGZLLuHUfSlUZ2",
+                    "https://music.apple.com/us/song/piece-of-you/6802900072",
+                    "https://www.youtube.com/watch?v=nrtHSC6DdCY"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "18 Summers",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/06oMsUpPH8qCSMzhI2OFIH",
+                  "sameAs": [
+                    "https://open.spotify.com/track/06oMsUpPH8qCSMzhI2OFIH",
+                    "https://music.apple.com/us/song/18-summers/6802900073",
+                    "https://www.youtube.com/watch?v=gWbfzE2Jh98"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "The First Bloom in April",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/5b51knGe7vOg60YmeDVsoq",
+                  "sameAs": [
+                    "https://open.spotify.com/track/5b51knGe7vOg60YmeDVsoq",
+                    "https://music.apple.com/us/song/the-first-bloom-in-april/6802900074",
+                    "https://www.youtube.com/watch?v=ef02C0vL4Zc"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "Get Out",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/4RLIgNIO4fWJ0pAx8OKaQJ",
+                  "sameAs": [
+                    "https://open.spotify.com/track/4RLIgNIO4fWJ0pAx8OKaQJ",
+                    "https://music.apple.com/us/song/get-out/6802900075",
+                    "https://www.youtube.com/watch?v=0-UlTO09Cmk"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "We Don't Need to Run",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/1CWlMn9FfSSOrmw9IsuWMM",
+                  "sameAs": [
+                    "https://open.spotify.com/track/1CWlMn9FfSSOrmw9IsuWMM",
+                    "https://music.apple.com/us/song/we-dont-need-to-run/6802900376",
+                    "https://www.youtube.com/watch?v=vFhpHVXwBS4"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "Out of Range",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/4x3mNtCIgUIj3ooWarut5Q",
+                  "sameAs": [
+                    "https://open.spotify.com/track/4x3mNtCIgUIj3ooWarut5Q",
+                    "https://music.apple.com/us/song/out-of-range/6802900377",
+                    "https://www.youtube.com/watch?v=A2-gsWbcu1w"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "Cut Me Off",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/0yhZoeCXKwVvH8gGJ0ss52",
+                  "sameAs": [
+                    "https://open.spotify.com/track/0yhZoeCXKwVvH8gGJ0ss52",
+                    "https://music.apple.com/us/song/cut-me-off/6802900378",
+                    "https://www.youtube.com/watch?v=NqI4UcTkqfI"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "Don't Take the Bait",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/5yiERceeJjANOWVAUHniO4",
+                  "sameAs": [
+                    "https://open.spotify.com/track/5yiERceeJjANOWVAUHniO4",
+                    "https://music.apple.com/us/song/dont-take-the-bait/6802900379",
+                    "https://www.youtube.com/watch?v=hxlah4u-HWE"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "Who We Were Back Then",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/3uGH38vIakRzyEKUSMMCpX",
+                  "sameAs": [
+                    "https://open.spotify.com/track/3uGH38vIakRzyEKUSMMCpX",
+                    "https://music.apple.com/us/song/who-we-were-back-then/6802900380",
+                    "https://www.youtube.com/watch?v=9H5_iXynlmw"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "Where'd Them Brown Eyes Go",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/7Ig84IivsvHDDNLG5QZoOy",
+                  "sameAs": [
+                    "https://open.spotify.com/track/7Ig84IivsvHDDNLG5QZoOy",
+                    "https://music.apple.com/us/song/whered-them-brown-eyes-go/6802900381",
+                    "https://www.youtube.com/watch?v=qYbX6L3NJm0"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "Not Written Yet",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/0WIHAgA29jbU474gmF38DB",
+                  "sameAs": [
+                    "https://open.spotify.com/track/0WIHAgA29jbU474gmF38DB",
+                    "https://music.apple.com/us/song/not-written-yet/6802900382",
+                    "https://www.youtube.com/watch?v=mTcAp177TZ4"
+                  ]
+                },
+                {
+                  "@type": "MusicRecording",
+                  "name": "Your Amazing Grace",
+                  "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+                  "url": "https://open.spotify.com/track/1bDkcse85JaOuftjhpVhkp",
+                  "sameAs": [
+                    "https://open.spotify.com/track/1bDkcse85JaOuftjhpVhkp",
+                    "https://music.apple.com/us/song/your-amazing-grace/6771051013",
+                    "https://www.youtube.com/watch?v=emwh1czSH-k"
+                  ]
+                }
+              ]
+            }
+          ],
+          "track": [
+            {
+              "@type": "MusicRecording",
+              "name": "Will You Call Me When You're Cold",
+              "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+              "url": "https://open.spotify.com/track/3MmoyqM7oETS73LQ3bzZKc",
+              "sameAs": [
+                "https://open.spotify.com/track/3MmoyqM7oETS73LQ3bzZKc",
+                "https://music.apple.com/us/album/will-you-call-me-when-youre-cold/6834545333",
+                "https://www.youtube.com/watch?v=78Qn21DAatQ"
+              ]
+            },
+            {
+              "@type": "MusicRecording",
+              "name": "How Do We Come Back From This",
+              "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+              "url": "https://open.spotify.com/track/0G3LsDP28DrNcJ4i2J1jI7",
+              "sameAs": [
+                "https://open.spotify.com/track/0G3LsDP28DrNcJ4i2J1jI7",
+                "https://music.apple.com/us/song/how-do-we-come-back-from-this/6831826136",
+                "https://www.youtube.com/watch?v=ttIdSw-wDhU"
+              ]
+            },
+            {
+              "@type": "MusicRecording",
+              "name": "Wet Stone",
+              "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+              "url": "https://open.spotify.com/track/6Ll9HyjRfxj5qDHjUpu2of",
+              "sameAs": [
+                "https://open.spotify.com/track/6Ll9HyjRfxj5qDHjUpu2of",
+                "https://music.apple.com/us/song/wet-stone/6831826137",
+                "https://www.youtube.com/watch?v=vNRHrPWfzdg"
+              ]
+            },
+            {
+              "@type": "MusicRecording",
+              "name": "Rearview",
+              "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+              "url": "https://open.spotify.com/track/5ux0A5bP1M1jAOKEcpX4Ph",
+              "sameAs": [
+                "https://open.spotify.com/track/5ux0A5bP1M1jAOKEcpX4Ph",
+                "https://music.apple.com/us/song/rearview/6815695870",
+                "https://www.youtube.com/watch?v=_uWEe5RQGmo"
+              ]
+            },
+            {
+              "@type": "MusicRecording",
+              "name": "Table for Two (Six)",
+              "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+              "url": "https://open.spotify.com/track/50MNW5q3qc47a8PlfJbbWc",
+              "sameAs": [
+                "https://open.spotify.com/track/50MNW5q3qc47a8PlfJbbWc",
+                "https://music.apple.com/us/song/table-for-two-six/6813285046",
+                "https://www.youtube.com/watch?v=1TNzeCmR0bk"
+              ]
+            },
+            {
+              "@type": "MusicRecording",
+              "name": "Go Ahead and Leave",
+              "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+              "url": "https://open.spotify.com/track/20PbWiTHUiWrr5s8vJLsxm",
+              "sameAs": [
+                "https://open.spotify.com/track/20PbWiTHUiWrr5s8vJLsxm",
+                "https://music.apple.com/us/song/go-ahead-and-leave/6804794881",
+                "https://www.youtube.com/watch?v=0dI8MzQ7HN4"
+              ]
+            },
+            {
+              "@type": "MusicRecording",
+              "name": "Fight (Like We Mean It)",
+              "byArtist": { "@id": "https://www.ourcountyline.com/#artist" },
+              "url": "https://open.spotify.com/track/0OxIZKGoeaVtRJe6sr6DmZ",
+              "sameAs": [
+                "https://open.spotify.com/track/0OxIZKGoeaVtRJe6sr6DmZ",
+                "https://music.apple.com/us/song/fight-like-we-mean-it/6804794883",
+                "https://www.youtube.com/watch?v=A_3IhfiL5n8"
+              ]
+            }
+          ]
         }
       ]
     }
@@ -103,38 +380,38 @@
 </head>
 <body>
     <section class="hero">
-        <a href="index.html" title="Back to Home">
+        <a href="/" title="Our County Line Home">
             <img src="images/OCL2k.png" alt="Our County Line Logo" class="main-logo">
         </a>
         <h1>OUR COUNTY LINE</h1>
         
             <div class="social-icons">
 
-                <a href="about.html" title="About Us"
+                <a href="about.html" title="About Us" aria-label="About Our County Line"
                 onclick="fbq('track', 'ViewContent', {content_name: 'Header-About'});">
                 <i class="fas fa-info-circle"></i></a>
 
-                <a href="https://www.youtube.com/@OurCountyLine" target="_blank" title="YouTube"
+                <a href="https://www.youtube.com/@OurCountyLine" target="_blank" rel="me noopener" title="YouTube" aria-label="Our County Line on YouTube"
                 onclick="fbq('track', 'Contact', {content_name: 'Header-YouTube'});">
                 <i class="fab fa-youtube"></i></a>
 
-                <a href="https://www.instagram.com/ourcountyline/" target="_blank" title="Instagram"
+                <a href="https://www.instagram.com/ourcountyline/" target="_blank" rel="me noopener" title="Instagram" aria-label="Our County Line on Instagram"
                 onclick="fbq('track', 'Contact', {content_name: 'Header-Instagram'});">
                 <i class="fab fa-instagram"></i></a>
 
-                <a href="https://www.facebook.com/OurCountyLine" target="_blank" title="Facebook"
+                <a href="https://www.facebook.com/OurCountyLine" target="_blank" rel="me noopener" title="Facebook" aria-label="Our County Line on Facebook"
                 onclick="fbq('track', 'Contact', {content_name: 'Header-Facebook'});">
                 <i class="fab fa-facebook"></i></a>
 
-                <a href="https://www.tiktok.com/@ourcountyline" target="_blank" title="TikTok"
+                <a href="https://www.tiktok.com/@ourcountyline" target="_blank" rel="me noopener" title="TikTok" aria-label="Our County Line on TikTok"
                 onclick="fbq('track', 'Contact', {content_name: 'Header-TikTok'});">
                 <i class="fab fa-tiktok"></i></a>
 
-                <a href="https://music.apple.com/us/artist/our-county-line/1878001942" target="_blank" title="Apple Music"
+                <a href="https://music.apple.com/us/artist/our-county-line/1878001942" target="_blank" rel="me noopener" title="Apple Music" aria-label="Our County Line on Apple Music"
                 onclick="fbq('track', 'ViewContent', {content_name: 'Header-Apple-ArtistPage'});">
                 <i class="fab fa-apple"></i></a>
 
-                <a href="https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb?si=mRmfm776SIW904A2ABf7hg" target="_blank" title="Spotify"
+                <a href="https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb?si=mRmfm776SIW904A2ABf7hg" target="_blank" rel="me noopener" title="Spotify" aria-label="Our County Line on Spotify"
                 onclick="fbq('track', 'ViewContent', {content_name: 'Header-Spotify-ArtistPage'});">
                 <i class="fab fa-spotify"></i></a>
 

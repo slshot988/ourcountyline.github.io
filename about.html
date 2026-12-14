@@ -5,6 +5,7 @@
     <title>About | Our County Line</title>
     <meta name="description" content="The story behind Our County Line, an independent Highlands to Heartland Country music project.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://www.ourcountyline.com/about.html" />
     
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WLW4XP09JZ"></script>
@@ -17,32 +18,59 @@
     
     <meta name="google-site-verification" content="TVMEtA8XF4Lecndio7lnqPBjROUyvelk-b02wX8mGX4" />
     
-    <!-- GOOGLE KNOWLEDGE GRAPH / MUSICGROUP SCHEMA MARKUP -->
+    <!-- GOOGLE KNOWLEDGE GRAPH / ABOUTPAGE + MUSICGROUP SCHEMA MARKUP -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "MusicGroup",
-      "name": "Our County Line",
-      "url": "https://www.ourcountyline.com",
-      "image": "https://www.ourcountyline.com/images/BWAlbumCover.png",
-      "description": "An independent Highlands to Heartland Country music project.",
-      "genre": [
-        "Americana", 
-        "Alt-Country", 
-        "Rock Country", 
-        "Celtic"
-      ],
-      "recordLabel": {
-        "@type": "Organization",
-        "name": "County Heritage Records"
-      },
-      "sameAs": [
-        "https://www.youtube.com/@OurCountyLine",
-        "https://www.instagram.com/ourcountyline/",
-        "https://www.facebook.com/OurCountyLine",
-        "https://www.tiktok.com/@ourcountyline",
-        "https://music.apple.com/us/artist/our-county-line/1878001942",
-        "https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb"
+      "@graph": [
+        {
+          "@type": "AboutPage",
+          "@id": "https://www.ourcountyline.com/about.html#webpage",
+          "url": "https://www.ourcountyline.com/about.html",
+          "name": "About | Our County Line",
+          "isPartOf": {
+            "@id": "https://www.ourcountyline.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://www.ourcountyline.com/#artist"
+          }
+        },
+        {
+          "@type": "MusicGroup",
+          "@id": "https://www.ourcountyline.com/#artist",
+          "name": "Our County Line",
+          "url": "https://www.ourcountyline.com/",
+          "image": "https://www.ourcountyline.com/images/OCL2k.png",
+          "logo": "https://www.ourcountyline.com/images/OCL2k.png",
+          "description": "Our County Line is an independent Rock Country with Celtic Flare musical artist blending Highlands to Heartland Country, Alt-Country, and Rock.",
+          "genre": [
+            "Country",
+            "Rock Country",
+            "Alt-Country",
+            "Americana",
+            "Celtic"
+          ],
+          "foundingLocation": {
+            "@type": "Place",
+            "name": "Ohio, USA"
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Shaun Shotwell"
+          },
+          "recordLabel": {
+            "@type": "Organization",
+            "name": "County Heritage Records"
+          },
+          "sameAs": [
+            "https://www.youtube.com/@OurCountyLine",
+            "https://www.instagram.com/ourcountyline/",
+            "https://www.facebook.com/OurCountyLine",
+            "https://www.tiktok.com/@ourcountyline",
+            "https://music.apple.com/us/artist/our-county-line/1878001942",
+            "https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb"
+          ]
+        }
       ]
     }
     </script>
@@ -104,31 +132,31 @@
 
     <!-- HERO HEADER (Consistent with index.html) -->
     <section class="hero">
-        <a href="index.html" title="Back to Home">
+        <a href="/" title="Our County Line Home">
             <img src="images/OCL2k.png" alt="Our County Line Logo" class="main-logo">
         </a>
         <h1>OUR COUNTY LINE</h1>
         
         <div class="social-icons">
-            <a href="about.html" title="About Us" onclick="fbq('track', 'ViewContent', {content_name: 'Header-About'});">
+            <a href="about.html" title="About Us" aria-label="About Our County Line" onclick="fbq('track', 'ViewContent', {content_name: 'Header-About'});">
                 <i class="fas fa-info-circle"></i>
             </a>
-            <a href="https://www.youtube.com/@OurCountyLine" target="_blank" title="YouTube" onclick="fbq('track', 'Contact', {content_name: 'Header-YouTube'});">
+            <a href="https://www.youtube.com/@OurCountyLine" target="_blank" rel="me noopener" title="YouTube" aria-label="Our County Line on YouTube" onclick="fbq('track', 'Contact', {content_name: 'Header-YouTube'});">
                 <i class="fab fa-youtube"></i>
             </a>
-            <a href="https://www.instagram.com/ourcountyline/" target="_blank" title="Instagram" onclick="fbq('track', 'Contact', {content_name: 'Header-Instagram'});">
+            <a href="https://www.instagram.com/ourcountyline/" target="_blank" rel="me noopener" title="Instagram" aria-label="Our County Line on Instagram" onclick="fbq('track', 'Contact', {content_name: 'Header-Instagram'});">
                 <i class="fab fa-instagram"></i>
             </a>
-            <a href="https://www.facebook.com/OurCountyLine" target="_blank" title="Facebook" onclick="fbq('track', 'Contact', {content_name: 'Header-Facebook'});">
+            <a href="https://www.facebook.com/OurCountyLine" target="_blank" rel="me noopener" title="Facebook" aria-label="Our County Line on Facebook" onclick="fbq('track', 'Contact', {content_name: 'Header-Facebook'});">
                 <i class="fab fa-facebook"></i>
             </a>
-            <a href="https://www.tiktok.com/@ourcountyline" target="_blank" title="TikTok" onclick="fbq('track', 'Contact', {content_name: 'Header-TikTok'});">
+            <a href="https://www.tiktok.com/@ourcountyline" target="_blank" rel="me noopener" title="TikTok" aria-label="Our County Line on TikTok" onclick="fbq('track', 'Contact', {content_name: 'Header-TikTok'});">
                 <i class="fab fa-tiktok"></i>
             </a>
-            <a href="https://music.apple.com/us/artist/our-county-line/1878001942" target="_blank" title="Apple Music" onclick="fbq('track', 'ViewContent', {content_name: 'Header-Apple-ArtistPage'});">
+            <a href="https://music.apple.com/us/artist/our-county-line/1878001942" target="_blank" rel="me noopener" title="Apple Music" aria-label="Our County Line on Apple Music" onclick="fbq('track', 'ViewContent', {content_name: 'Header-Apple-ArtistPage'});">
                 <i class="fab fa-apple"></i>
             </a>
-            <a href="https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb?si=mRmfm776SIW904A2ABf7hg" target="_blank" title="Spotify" onclick="fbq('track', 'ViewContent', {content_name: 'Header-Spotify-ArtistPage'});">
+            <a href="https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb?si=mRmfm776SIW904A2ABf7hg" target="_blank" rel="me noopener" title="Spotify" aria-label="Our County Line on Spotify" onclick="fbq('track', 'ViewContent', {content_name: 'Header-Spotify-ArtistPage'});">
                 <i class="fab fa-spotify"></i>
             </a>
             <a href="https://shop.ourcountyline.com/" class="shop-icon" target="_blank" title="Shop" onclick="fbq('track', 'ViewContent', {content_name: 'Header-Shop'});">

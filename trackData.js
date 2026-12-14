@@ -171,6 +171,14 @@ const trackDatabase = {
         linerImage: "images/WetStone.jpeg",
         linerText: "Honoring both our present and our heritage in true Highlands to Heartland Fashion.  Inspired by the real world Wet Stone Creek in Ohio, this tells the story of the rock that once stood on top of the mountain, but time has ground to dust.  The realities of life, but the journey that makes it all worth while."
     },
+    "will-you-call-me-when-youre-cold": {
+        title: "Will You Call Me When You're Cold",
+        spotify: "https://open.spotify.com/track/3MmoyqM7oETS73LQ3bzZKc",
+        apple: "https://music.apple.com/us/album/will-you-call-me-when-youre-cold/6834545333",
+        youtube: "https://www.youtube.com/watch?v=78Qn21DAatQ",
+        linerImage: "images/willyoucall-personacover.jpg",
+        linerText: "This Christmas season, My soul is still calling your name.... Will you call me when you're cold?"
+    },
     "tba": {
         title: "TBA",
         spotify: "#",
@@ -187,6 +195,7 @@ const tabLists = {
         name: "Popular Releases",
         image: "#", // Hides the image container entirely
         tracks: [
+            "will-you-call-me-when-youre-cold",
             "howdowe",
             "rearview",
             "fight-like-we-mean-it",
@@ -203,6 +212,7 @@ const tabLists = {
         name: "Latest Music",
         image: "#", // Hides the image container entirely
         tracks: [
+            "will-you-call-me-when-youre-cold",
             "howdowe",
             "wetstone",
             "rearview",
