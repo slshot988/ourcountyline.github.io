@@ -81,11 +81,6 @@
                 <!-- Honeypot spam trap -->
                 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
-                <!-- FormSubmit configuration -->
-                <input type="hidden" name="_subject" value="New Mailing List Signup - Join the Line">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_captcha" value="false">
-
                 <div class="join-grid">
                     <div class="join-field" id="fieldFirstName">
                         <label for="firstName">First Name <span class="req">*</span></label>
@@ -204,7 +199,7 @@
             });
         }
 
-        const ENDPOINT = 'https://formsubmit.co/ajax/business@ourcountyline.com';
+        const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyuIuEBD6ebDAcr_5NGwwZhZQiVbJpHnaOjHymTAPECqml0dviOm-ef0-QXFnPdK6S8/exec';
         const form = document.getElementById('joinForm');
         const submitBtn = document.getElementById('joinSubmitBtn');
         const statusBox = document.getElementById('joinStatus');
@@ -376,8 +371,7 @@
             fetch(ENDPOINT, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
+                    'Content-Type': 'text/plain;charset=utf-8'
                 },
                 body: JSON.stringify(payload),
                 signal: controller.signal
