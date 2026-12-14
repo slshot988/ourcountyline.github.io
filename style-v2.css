@@ -1,0 +1,868 @@
+/* ==========================================================================
+   OUR COUNTY LINE — V2 STAGING STYLESHEET (style-v2.css)
+   Palette derived from the Our County Line Crest Logo:
+     - Cream / Off-White Beige : #F5EFE0, #EDE3CC
+     - Deep Coffee Brown       : #2B1810, #3D2415
+     - Roast / Saddle Brown    : #5C3822, #8A5A36
+     - Burnished Guitar Gold   : #C69754, #DFB878
+     - Clean Black Trim        : #0A0A0A, #14110F
+   ========================================================================== */
+
+:root {
+    --bg-black: #0A0A0A;
+    --bg-dark: #14110F;
+    --cream: #F5EFE0;
+    --cream-muted: #EDE3CC;
+    --coffee-deep: #2B1810;
+    --coffee: #3D2415;
+    --coffee-mid: #5C3822;
+    --saddle: #8A5A36;
+    --gold: #C69754;
+    --gold-bright: #DFB878;
+    --border-trim: #0A0A0A;
+    --tray-height: 68px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--cream);
+    color: var(--coffee-deep);
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    padding-bottom: calc(var(--tray-height) + 16px);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   1. TOP NAVIGATION BAR (Black trim, Nav Links Left, Logo Top-Right)
+   ========================================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background-color: var(--bg-black);
+    border-bottom: 3px solid var(--gold);
+    width: 100%;
+}
+
+.header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--cream);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: var(--gold-bright);
+    border-bottom-color: var(--gold);
+}
+
+.nav-links a.nav-shop {
+    color: var(--gold-bright);
+}
+
+.brand-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.brand-title {
+    margin: 0;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.brand-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+    transition: transform 0.25s ease;
+}
+
+.brand-right:hover .brand-logo {
+    transform: scale(1.06);
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--coffee-mid);
+    color: var(--cream);
+    font-size: 1.25rem;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   2. HERO SECTION (Dark Coffee/Black Band with Crew-style 2-Column Grid)
+   ========================================================================== */
+.hero-band {
+    background: linear-gradient(180deg, var(--bg-black) 0%, var(--bg-dark) 100%);
+    padding: 28px 24px 36px;
+    border-bottom: 4px solid var(--coffee);
+}
+
+.hero-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* --- Left: Latest Release Banner (Fixed 16:9 Desktop Aspect Ratio) --- */
+.latest-hero-card {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    background-color: var(--coffee-deep);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: flex-end;
+}
+
+.latest-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+    transition: transform 0.5s ease;
+}
+
+.latest-hero-card:hover .latest-hero-bg {
+    transform: scale(1.02);
+}
+
+.latest-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(10, 10, 10, 0.92) 0%,
+        rgba(43, 24, 16, 0.78) 52%,
+        rgba(10, 10, 10, 0.35) 100%
+    ),
+    linear-gradient(
+        0deg,
+        rgba(10, 10, 10, 0.94) 0%,
+        rgba(10, 10, 10, 0.25) 60%,
+        transparent 100%
+    );
+    z-index: 2;
+}
+
+.latest-hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 28px 32px;
+    max-width: 680px;
+    text-align: left;
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: var(--gold);
+    color: var(--bg-black);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+}
+
+.latest-hero-title {
+    margin: 0 0 10px 0;
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    line-height: 1.15;
+    color: var(--cream);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.latest-hero-teaser {
+    margin: 0 0 20px 0;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--cream-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.hero-dsp-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hero-dsp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-dsp-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.hero-dsp-btn.btn-spotify { background-color: #1DB954; color: #0A0A0A; }
+.hero-dsp-btn.btn-apple   { background-color: #FA243C; }
+.hero-dsp-btn.btn-youtube { background-color: #FF0000; }
+
+/* --- Right: Merch Ad Block (Fixed Aspect Ratio Card) --- */
+.merch-ad-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--cream);
+    color: var(--coffee-deep);
+    border: 2px solid var(--gold);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+}
+
+.merch-ad-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, var(--coffee-deep) 0%, var(--coffee-mid) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 2px solid var(--bg-black);
+}
+
+.merch-ad-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.merch-ad-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: var(--bg-black);
+    color: var(--gold-bright);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+}
+
+.merch-ad-body {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+    text-align: left;
+}
+
+.merch-ad-title {
+    margin: 0 0 6px 0;
+    font-size: 1.25rem;
+    color: var(--bg-black);
+}
+
+.merch-ad-copy {
+    margin: 0 0 16px 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--coffee);
+}
+
+.merch-ad-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--bg-black);
+    color: var(--cream);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    border: 2px solid var(--bg-black);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.merch-ad-cta:hover {
+    background-color: var(--coffee);
+    border-color: var(--coffee);
+    color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   3. MODULAR TABBED MUSIC CATALOG SECTION (Off-White Beige Editorial Area)
+   ========================================================================== */
+.catalog-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 36px 24px 48px;
+}
+
+.catalog-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--bg-black);
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.catalog-heading {
+    margin: 0;
+    font-size: 1.65rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--bg-black);
+}
+
+.catalog-tagline {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--coffee-mid);
+    font-style: italic;
+}
+
+/* --- Tabs --- */
+.tabs-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.tab-button {
+    background-color: var(--cream-muted);
+    color: var(--coffee-deep);
+    border: 2px solid var(--coffee-mid);
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+    background-color: var(--coffee-mid);
+    color: var(--cream);
+    border-color: var(--bg-black);
+}
+
+.tab-button.active {
+    background-color: var(--bg-black);
+    color: var(--gold-bright);
+    border-color: var(--bg-black);
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modular 2-Column Layout when Album Art is present */
+.tab-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.tab-layout.has-art {
+    grid-template-columns: 320px minmax(0, 1fr);
+}
+
+.tab-album-art-container {
+    background-color: var(--bg-black);
+    padding: 10px;
+    border-radius: 6px;
+    border: 2px solid var(--coffee);
+    box-shadow: 0 10px 24px rgba(43, 24, 16, 0.2);
+}
+
+.tab-album-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 3px;
+}
+
+/* Tracklist Rows */
+.tab-tracklist-wrapper {
+    background-color: #ffffff;
+    border: 2px solid var(--bg-black);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(43, 24, 16, 0.08);
+}
+
+.track-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--cream-muted);
+    transition: background-color 0.15s ease;
+    gap: 12px;
+}
+
+.track-row:last-child {
+    border-bottom: none;
+}
+
+.track-row:hover {
+    background-color: var(--cream);
+}
+
+.track-meta-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.track-index {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--saddle);
+    width: 24px;
+    flex-shrink: 0;
+}
+
+.track-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--bg-black);
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.track-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cream);
+    color: var(--coffee-deep);
+    border: 1px solid var(--coffee-mid);
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.track-icon-btn:hover {
+    background-color: var(--bg-black);
+    color: var(--gold-bright);
+    border-color: var(--bg-black);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   4. FOOTER
+   ========================================================================== */
+.site-footer {
+    background-color: var(--coffee-deep);
+    color: var(--cream-muted);
+    border-top: 4px solid var(--bg-black);
+    padding: 28px 24px 32px;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 6px auto;
+    max-width: 720px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.site-footer .copyright-owner {
+    color: var(--gold-bright);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   5. PERSISTENT BOTTOM TRAY (Full-Color Social & DSP Icons)
+   ========================================================================== */
+.bottom-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--tray-height);
+    z-index: 950;
+    background-color: rgba(10, 10, 10, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.5);
+}
+
+.dock-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    max-width: 760px;
+    width: 100%;
+}
+
+.dock-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--cream);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dock-item:hover {
+    transform: translateY(-3px);
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: var(--gold);
+}
+
+.dock-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+/* Official Brand Colors */
+.brand-youtube   { background: #FF0000; }
+.brand-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.brand-facebook  { background: #1877F2; }
+.brand-tiktok    { background: #000000; border: 1px solid #25F4EE; box-shadow: 1px 1px 0 #FE2C55; }
+.brand-apple     { background: linear-gradient(135deg, #FA233B 0%, #FB5C74 100%); }
+.brand-spotify   { background: #1DB954; color: #0A0A0A; }
+
+/* ==========================================================================
+   6. LINER NOTES MODAL
+   ========================================================================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(10, 10, 10, 0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: var(--cream);
+    color: var(--coffee-deep);
+    border: 3px solid var(--bg-black);
+    border-radius: 8px;
+    max-width: 760px;
+    width: 100%;
+    position: relative;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--bg-black);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.modal-body-wrap {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.modal-art-block img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 2px solid var(--bg-black);
+}
+
+.modal-text-block {
+    text-align: left;
+}
+
+.modal-text-block h4 {
+    margin: 0 0 12px 0;
+    font-size: 1.5rem;
+    color: var(--bg-black);
+}
+
+.modal-lore-text {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--coffee);
+    margin-bottom: 20px;
+}
+
+.modal-conversion-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.modal-platform-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.modal-platform-btn.btn-spotify { background-color: #1DB954; color: #0A0A0A; }
+.modal-platform-btn.btn-apple   { background-color: #FA243C; }
+
+/* ==========================================================================
+   7. RESPONSIVE / MOBILE FORMATTING
+   ========================================================================== */
+@media screen and (max-width: 960px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tab-layout.has-art {
+        grid-template-columns: 1fr;
+    }
+
+    .tab-album-art-container {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .dock-label {
+        display: none;
+    }
+
+    .dock-item {
+        padding: 6px;
+        border-radius: 50%;
+    }
+
+    .dock-list {
+        gap: 12px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .header-inner {
+        padding: 10px 16px;
+        flex-wrap: wrap;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        order: 1;
+    }
+
+    .brand-right {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .brand-title {
+        font-size: 0.95rem;
+    }
+
+    .brand-logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .nav-links {
+        display: none;
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 0 6px;
+        border-top: 1px solid var(--coffee);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .hero-band {
+        padding: 18px 16px 24px;
+    }
+
+    /* Mobile Hero: Fixed compact height/aspect-friendly card so text + 3 DSP buttons never clip */
+    .latest-hero-card {
+        aspect-ratio: auto;
+        min-height: 360px;
+    }
+
+    .latest-hero-scrim {
+        background: linear-gradient(
+            0deg,
+            rgba(10, 10, 10, 0.96) 0%,
+            rgba(43, 24, 16, 0.82) 60%,
+            rgba(10, 10, 10, 0.4) 100%
+        );
+    }
+
+    .latest-hero-content {
+        padding: 20px;
+    }
+
+    .merch-ad-media {
+        aspect-ratio: 16 / 9;
+    }
+
+    .catalog-section {
+        padding: 24px 16px 36px;
+    }
+
+    .track-row {
+        padding: 12px 14px;
+    }
+
+    .modal-body-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-art-block {
+        max-width: 220px;
+        margin: 0 auto;
+    }
+}
