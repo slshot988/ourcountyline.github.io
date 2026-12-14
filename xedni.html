@@ -8,7 +8,7 @@
     <meta name="robots" content="noindex, nofollow">
 
     <!-- GLOBAL V2 STYLESHEET & ICONS -->
-    <link rel="stylesheet" href="style-v2.css?v=3">
+    <link rel="stylesheet" href="style-v2.css?v=4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- FAVICON -->
@@ -32,6 +32,7 @@
                 <a href="https://forms.gle/j29K3UFFiDST3AZn9" target="_blank" rel="noopener">Join the Line</a>
                 <a href="mailto:contact@ourcountyline.com">Contact Us</a>
                 <a href="https://www.countyheritagerecords.com" target="_blank" rel="noopener">County Heritage Records</a>
+                <a href="https://www.countyheritagerecords.com/our-county-line/epk" target="_blank" rel="noopener">Our EPK</a>
             </nav>
 
             <a href="xedni.html" class="brand-right" title="Our County Line Home">
@@ -232,13 +233,14 @@
             tabPane.className = `tab-pane ${isFirstTab ? 'active' : ''}`;
             tabPane.id = tabId;
 
-            const hasArt = Boolean(tabData.image && tabData.image !== "#");
+            const coverImage = (tabData.image && tabData.image !== "#") ? tabData.image : "images/BandLargeProfile.jpeg";
+            const hasArt = Boolean(coverImage);
             let paneContentHTML = `<div class="tab-layout ${hasArt ? 'has-art' : ''}">`;
 
             if (hasArt) {
                 paneContentHTML += `
                     <div class="tab-album-art-container">
-                        <img src="${tabData.image}" alt="${tabData.name} Artwork" class="tab-album-cover">
+                        <img src="${coverImage}" alt="${tabData.name} Artwork" class="tab-album-cover">
                     </div>
                 `;
             }

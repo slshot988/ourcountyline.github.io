@@ -415,6 +415,7 @@ a {
 .tabs-header {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
     margin-bottom: 24px;
 }
@@ -882,6 +883,7 @@ a {
 
     .tabs-header {
         flex-wrap: nowrap;
+        justify-content: flex-start;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
